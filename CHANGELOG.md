@@ -4,6 +4,14 @@ What changed in each DocCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.2 (2026-12-15)
+
+### Changed
+- The **bottom bar** sits lower, closer to the bottom edge, like the other Ctrl apps.
+
+### Fixed
+- **Large text:** the bottom bar's tabs always fit; the selected tab's name shortens if it must.
+
 ## v0.1.1 (2026-12-15)
 
 ### Fixed

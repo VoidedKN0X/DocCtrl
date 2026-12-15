@@ -194,7 +194,7 @@ private fun PhoneLayout(
                     Modifier
                         .fillMaxWidth()
                         .navigationBarsPadding()
-                        .padding(start = 20.dp, end = 20.dp, bottom = 28.dp),
+                        .padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
                 ) {
                     CtrlBottomBar(
                         items = topDestinations.map { it.item() },
