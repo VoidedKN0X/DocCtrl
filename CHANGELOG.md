@@ -1,0 +1,27 @@
+# Changelog
+
+What changed in each DocCtrl release. Every release on the [Releases page](https://github.com/VoidedKN0X/DocCtrl/releases) also lists the exact changes in that build.
+
+To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
+
+## v0.1.0 (2026-12-15)
+
+The first Android version of DocCtrl, the Ctrl series' private, offline document viewer (until now only on Linux phones).
+
+### New
+- **PDFs** through Android's own PDF engine: continuous scrolling or page by page, pinch and double-tap zoom with the part on screen drawn sharp again, fit width or fit page, rotation, and where you were remembered per document.
+- **Search** in PDFs with every match highlighted, "3 of 27", next and previous.
+- **Select and copy text:** long-press a word, drag the handles, Copy or Whole page.
+- **Contents, bookmarks and notes** in one sheet: the document's outline, your own named bookmarks, and the comments and highlights in the document. Tap a note on the page to read it.
+- **Links:** jumps inside the document with Back to where you were; web and e-mail links ask first. Links that would run a script, start a program or open another file are refused with a message.
+- **Go to page** by number or by the document's own page labels, **All pages** as small pictures, a fast scroller and a page number pill.
+- **Forms:** fill in text fields, check boxes, radio buttons and lists, then Save a copy. Leaving with unsaved entries asks first.
+- **Password-protected PDFs** open after you type the password; it's never kept.
+- **Document properties:** title, author, dates, PDF version, page size, password, form fields, attachments and what the document allows.
+- **EPUB e-books** as reflowing text in a serif or sans-serif font at 80 to 175 %, with the table of contents, links, search, text selection and bookmarks.
+- **Comic books** (CBZ and CBT) and **pictures** as pages.
+- **Page colours:** normal, night (hues kept), sepia, or night only while your phone is dark; per document or as the default.
+- **Presentation mode**, **Open with**, **Share**, **Save a copy** and **Print**.
+- **Recent** documents with a picture of the first page and how far you got, stored encrypted; **Library** of every document in the folders you add.
+- **Settings backup** in the same format as DocCtrl for Linux, the **app lock** with PIN and fingerprint, **Hide in screenshots** and **Hide in recent apps**.
+- English, Dutch, French and German.

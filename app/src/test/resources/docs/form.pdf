@@ -1,0 +1,96 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 15 0 R /MediaBox [0 0 612 792] /Contents 14 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Annots [5 0 R 6 0 R 9 0 R 11 0 R 12 0 R 13 0 R] >>
+endobj
+5 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Tx /T (name) /TU (Your name) /V (Alex) /DA (/Helv 12 Tf 0 g) /Rect [200 680 500 704] /F 4 /MK << /BC [0 0 0] >> /P 4 0 R >>
+endobj
+6 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Tx /Ff 4096 /T (notes) /TU (Notes) /V () /DA (/Helv 11 Tf 0 g) /Rect [200 560 500 660] /F 4 /MK << /BC [0 0 0] >> /P 4 0 R >>
+endobj
+7 0 obj
+<< /Length 39 /Type /XObject /Subtype /Form /BBox [0 0 16 16] /Resources << /Font << /Helv 3 0 R >> >> >>
+stream
+q 0 g BT /ZaDb 14 Tf 2 3 Td (4) Tj ET Q
+endstream
+endobj
+8 0 obj
+<< /Length 0 /Type /XObject /Subtype /Form /BBox [0 0 16 16] /Resources << /Font << /Helv 3 0 R >> >> >>
+stream
+
+endstream
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Btn /T (agree) /TU (I agree) /V /Off /AS /Off /Rect [200 520 216 536] /F 4 /MK << /BC [0 0 0] >> /AP << /N << /Yes 7 0 R /Off 8 0 R >> >> /DA (/ZaDb 0 Tf 0 g) /P 4 0 R >>
+endobj
+10 0 obj
+<< /FT /Btn /Ff 49152 /T (size) /TU (Size) /V /Off /Kids [11 0 R 12 0 R] >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Widget /Parent 10 0 R /Rect [200 470 216 486] /F 4 /AS /Off /MK << /BC [0 0 0] >> /AP << /N << /small 7 0 R /Off 8 0 R >> >> /P 4 0 R >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Widget /Parent 10 0 R /Rect [260 470 276 486] /F 4 /AS /Off /MK << /BC [0 0 0] >> /AP << /N << /large 7 0 R /Off 8 0 R >> >> /P 4 0 R >>
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Ch /Ff 131072 /T (colour) /TU (Favourite colour) /Opt [(Red) (Green) (Blue)] /V (Green) /DA (/Helv 12 Tf 0 g) /Rect [200 410 400 434] /F 4 /MK << /BC [0 0 0] >> /P 4 0 R >>
+endobj
+14 0 obj
+<< /Length 304  >>
+stream
+BT /F2 20 Tf 72 740 Td (A test form) Tj ET
+BT /F1 12 Tf 72 686 Td (Name) Tj ET
+BT /F1 12 Tf 72 640 Td (Notes) Tj ET
+BT /F1 12 Tf 72 524 Td (I agree) Tj ET
+BT /F1 12 Tf 72 474 Td (Size) Tj ET BT /F1 10 Tf 220 474 Td (small) Tj ET BT /F1 10 Tf 280 474 Td (large) Tj ET
+BT /F1 12 Tf 72 416 Td (Colour) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Pages /Count 1 /Kids [4 0 R] >>
+endobj
+16 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /ZapfDingbats >>
+endobj
+17 0 obj
+<< /Fields [5 0 R 6 0 R 9 0 R 10 0 R 13 0 R] /NeedAppearances true /DA (/Helv 0 Tf 0 g) /DR << /Font << /Helv 3 0 R /ZaDb 16 0 R >> >> >>
+endobj
+18 0 obj
+<< /Type /Catalog /Pages 15 0 R /AcroForm 17 0 R >>
+endobj
+xref
+0 19
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000311 00000 n 
+0000000498 00000 n 
+0000000675 00000 n 
+0000000854 00000 n 
+0000001032 00000 n 
+0000001170 00000 n 
+0000001394 00000 n 
+0000001486 00000 n 
+0000001665 00000 n 
+0000001844 00000 n 
+0000002071 00000 n 
+0000002428 00000 n 
+0000002486 00000 n 
+0000002560 00000 n 
+0000002714 00000 n 
+trailer
+<< /Size 19 /Root 18 0 R /ID [<30313233343536373839616263646566> <30313233343536373839616263646566>] >>
+startxref
+2782
+%%EOF
