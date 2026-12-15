@@ -1,4 +1,9 @@
 package com.vknxworks.docctrl.ui.nav
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import com.vknxworks.docctrl.ui.theme.islandSource
 
 import com.vknxworks.docctrl.ui.theme.pulseBackground
@@ -120,7 +125,7 @@ private fun MainScaffold() {
     }
 
     CompositionLocalProvider(LocalNavigator provides navigator) {
-        BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).pulseGlow(LocalCtrlColors.current.isDark)) {
+        BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).pulseGlow(LocalCtrlColors.current.isDark).windowInsetsPadding(sideInsets())) {
             // Tablets and unfolded foldables: a side rail. A phone on its side keeps the rail on the main tabs only:
             // the reader and other pushed screens get the whole width.
             if (maxWidth >= 600.dp && (selectedIndex >= 0 || maxHeight >= 480.dp)) {
@@ -222,3 +227,12 @@ private fun AppNavHost(navController: NavHostController) {
 object OpenRequests {
     val pending = kotlinx.coroutines.flow.MutableStateFlow<ReaderRoute?>(null)
 }
+
+/**
+ * Sideways, the navigation buttons and the camera cutout sit at the left or right edge: the screens keep clear of
+ * them (the background still runs edge to edge).
+ */
+@Composable
+private fun sideInsets(): androidx.compose.foundation.layout.WindowInsets =
+    androidx.compose.foundation.layout.WindowInsets.navigationBars.union(androidx.compose.foundation.layout.WindowInsets.displayCutout)
+        .only(androidx.compose.foundation.layout.WindowInsetsSides.Horizontal)
