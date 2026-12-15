@@ -355,10 +355,15 @@ fun MessageView(
 ) {
     // Clear of the floating bottom bar, and scrolling when large text or a short window doesn't fit it all.
     androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxSize().bottomClearance(0.dp)) {
+        // Inside a parent that already scrolls (unbounded height), no scrolling of its own: nested scrolling crashes.
         val minHeight = maxHeight
+        val scroll = if (constraints.hasBoundedHeight) {
+            Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()).heightIn(min = minHeight)
+        } else {
+            Modifier
+        }
         Column(
-            Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState())
-                .heightIn(min = minHeight).padding(32.dp),
+            Modifier.fillMaxWidth().then(scroll).padding(32.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
