@@ -98,7 +98,13 @@ private fun MainScaffold() {
     LaunchedEffect(opening) {
         val r = opening ?: return@LaunchedEffect
         OpenRequests.pending.value = null
-        navController.navigate(r) { launchSingleTop = false }
+        // A document from another app replaces the one on screen, so Back doesn't walk through every
+        // document opened over the day.
+        navController.navigate(r) {
+            if (navController.currentBackStackEntry?.destination?.hasRoute(ReaderRoute::class) == true) {
+                popUpTo<ReaderRoute> { inclusive = true }
+            }
+        }
     }
     val navigator = remember(navController) { Navigator(navController) }
     val backStack by navController.currentBackStackEntryAsState()
@@ -115,8 +121,9 @@ private fun MainScaffold() {
 
     CompositionLocalProvider(LocalNavigator provides navigator) {
         BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).pulseGlow(LocalCtrlColors.current.isDark)) {
-            if (maxWidth >= 600.dp) {
-                // Tablets and unfolded foldables: a side rail.
+            // Tablets and unfolded foldables: a side rail. A phone on its side keeps the rail on the main tabs only:
+            // the reader and other pushed screens get the whole width.
+            if (maxWidth >= 600.dp && (selectedIndex >= 0 || maxHeight >= 480.dp)) {
                 Row(Modifier.fillMaxSize()) {
                     NavigationRail(
                         containerColor = androidx.compose.ui.graphics.Color.Transparent, contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onBackground,

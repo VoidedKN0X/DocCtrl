@@ -4,6 +4,14 @@ What changed in each DocCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.1 (2026-12-15)
+
+### Fixed
+- **Back** tapped twice quickly (or Space on a still-focused Back button) could close the main screen too and leave an empty screen; a second Back while a screen is still closing is now ignored.
+- **Opening a document from another app** replaces the document on screen instead of piling up readers, so Back doesn't walk through every document opened that day.
+- **Phone on its side:** the reader and other pushed screens use the whole width; the side rail shows on Recent and Library only.
+- **Empty Library and Recent** with large text or a short window: the button under the message no longer hides behind the bottom bar, and the message scrolls when it doesn't fit.
+
 ## v0.1.0 (2026-12-15)
 
 The first Android version of DocCtrl, the Ctrl series' private, offline document viewer (until now only on Linux phones).

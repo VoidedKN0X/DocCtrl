@@ -1,4 +1,5 @@
 package com.vknxworks.docctrl.ui.components
+import androidx.compose.foundation.verticalScroll
 import com.vknxworks.docctrl.ui.theme.glass
 
 import com.vknxworks.docctrl.ui.theme.PulseColors
@@ -352,7 +353,15 @@ fun MessageView(
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null,
 ) {
-    Box(modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
+    // Clear of the floating bottom bar, and scrolling when large text or a short window doesn't fit it all.
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxSize().bottomClearance(0.dp)) {
+        val minHeight = maxHeight
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState())
+                .heightIn(min = minHeight).padding(32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
         Column(
             Modifier.widthIn(max = 360.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -383,6 +392,7 @@ fun MessageView(
                 PillButton(actionLabel, onAction)
             }
         }
+    }
     }
 }
 
