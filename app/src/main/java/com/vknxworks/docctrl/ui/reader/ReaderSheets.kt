@@ -62,6 +62,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
@@ -94,6 +96,7 @@ import com.vknxworks.docctrl.ui.theme.CtrlColors
 import com.vknxworks.docctrl.ui.theme.CtrlType
 import com.vknxworks.docctrl.ui.theme.Gutter
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.text.DateFormat
 import java.util.Date
@@ -324,6 +327,12 @@ fun GoToDialog(doc: PagedDoc, onDismiss: () -> Unit, onGo: (Int) -> Unit) {
         doc.labels?.indexOfFirst { it.equals(t, ignoreCase = true) }?.takeIf { it >= 0 }?.let { return it }
         return t.toIntOrNull()?.minus(1)?.takeIf { it in 0 until doc.pageCount }
     }
+    // The dialog is only there to type in: the keyboard comes up with it.
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        delay(150)
+        runCatching { focus.requestFocus() }
+    }
     CtrlAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.go_to_page), style = MaterialTheme.typography.titleLarge) },
@@ -335,7 +344,7 @@ fun GoToDialog(doc: PagedDoc, onDismiss: () -> Unit, onGo: (Int) -> Unit) {
                 placeholder = { Text(stringResource(R.string.one_to_n, doc.pageCount)) },
                 keyboardOptions = KeyboardOptions(keyboardType = if (doc.labels == null) KeyboardType.Number else KeyboardType.Text, imeAction = ImeAction.Go),
                 keyboardActions = KeyboardActions(onGo = { target()?.let(onGo) }),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().focusRequester(focus),
             )
         },
         confirmButton = { TextButton(onClick = { target()?.let(onGo) }, enabled = target() != null) { Text(stringResource(R.string.go)) } },

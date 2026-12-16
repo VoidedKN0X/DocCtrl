@@ -4,6 +4,17 @@ What changed in each DocCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.4 (2026-12-16)
+
+### Changed
+- **Go to page** opens with the keyboard up: type the page and go.
+- **Copied text** (a selection, a link) is marked as private, so the keyboard and the clipboard preview don't show it.
+- The keyboard is asked **not to learn** from what you type in DocCtrl (searches, bookmark names, passwords of documents). Words it already knows are still suggested.
+- Releases are signed with **APK signature scheme v3** as well as v2, with the same key: this installs as a normal update, and it's what would let the key be replaced one day without reinstalling.
+
+### Fixed
+- **Large text:** in Recent the date goes to a second line instead of being cut off; the PIN pad's OK key and long values shrink before they're cut; one-line texts end in "…" rather than mid-letter.
+
 ## v0.1.3 (2026-12-15)
 
 ### Fixed

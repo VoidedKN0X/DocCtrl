@@ -99,7 +99,7 @@ object Docs {
 
     fun copy(context: Context, label: String, text: String) {
         val cm = context.getSystemService(ClipboardManager::class.java) ?: return
-        cm.setPrimaryClip(ClipData.newPlainText(label, text))
+        cm.setPrimaryClip(ClipData.newPlainText(label, text).apply { description.extras = android.os.PersistableBundle().apply { putBoolean(android.content.ClipDescription.EXTRA_IS_SENSITIVE, true) } })
     }
 
     /** Copies the document as it is to [to] (Save a copy). */
