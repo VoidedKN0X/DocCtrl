@@ -596,7 +596,7 @@ fun PagedReader(doc: PagedDoc, file: DocFile, startPage: Int) {
                         CtrlSquareButton(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.back), { leave() })
                         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                             Text(file.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, color = CtrlColors.Text)
-                            Text(pageOf(doc, page), style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1)
+                            Text(pageOf(doc, page), style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         if (pdf != null && PdfDoc.hasExt) CtrlSquareButton(Icons.Outlined.Search, stringResource(R.string.find_in_document), { searching = true })
                         Spacer(Modifier.width(8.dp))

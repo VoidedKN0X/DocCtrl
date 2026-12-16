@@ -1,6 +1,7 @@
 package com.vknxworks.docctrl.ui.components
 
 import android.graphics.Bitmap
+import androidx.compose.ui.text.style.TextOverflow
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -219,8 +220,8 @@ fun StatTile(label: String, value: String, modifier: Modifier = Modifier, sub: S
     CtrlCard(modifier, padding = androidx.compose.foundation.layout.PaddingValues(vertical = 14.dp)) {
         SectionLabel(label)
         Spacer(Modifier.size(6.dp))
-        Text(value, style = MaterialTheme.typography.titleLarge, color = CtrlColors.Text, maxLines = 1)
-        if (sub != null) Text(sub, style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1)
+        Text(value, style = MaterialTheme.typography.titleLarge, color = CtrlColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (sub != null) Text(sub, style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

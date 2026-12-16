@@ -174,7 +174,7 @@ private fun RecentRow(r: Recent, onOpen: () -> Unit, onMore: () -> Unit) {
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(r.name, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis, color = CtrlColors.Text)
-            Text("${progress(r)} · ${whenOpened(r.opened)}", style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1)
+            Text("${progress(r)} · ${whenOpened(r.opened)}", style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (r.pages > 1 && kind != Kind.IMAGE) {
                 val f = if (kind == Kind.EPUB) r.position else (r.page + 1f) / r.pages
                 Box(Modifier.fillMaxWidth().padding(top = 4.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(CtrlColors.ProgressTrack)) {

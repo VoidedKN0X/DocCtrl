@@ -1,6 +1,7 @@
 package com.vknxworks.docctrl.ui.lock
 
 import com.vknxworks.docctrl.ui.theme.pulseBackground
+import androidx.compose.ui.text.style.TextOverflow
 import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Context
@@ -770,7 +771,7 @@ private fun PinPadScreen(
                                     container = CtrlColors.Accent,
                                     border = null,
                                     description = null,
-                                ) { Text(confirmLabel.uppercase(), style = CtrlType.LabelStrong, color = CtrlColors.OnAccent, maxLines = 1) }
+                                ) { Text(confirmLabel.uppercase(), style = CtrlType.LabelStrong, color = CtrlColors.OnAccent, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                                 onBiometric != null -> PadKey(
                                     enabled = true,
                                     onClick = onBiometric,
