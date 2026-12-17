@@ -10,6 +10,15 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks. It's the Android versi
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/VoidedKN0X/DocCtrl"><img src=".github/assets/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a> <a href="https://voidedkn0x.github.io/CtrlF-Droid/"><img src=".github/assets/badge_ctrlf-droid.png" alt="Get it from our F-Droid repo" height="80"></a>
 
+## Screenshots
+
+<p>
+<img src=".github/assets/screenshots/1-book.png" width="200" alt="Book">
+<img src=".github/assets/screenshots/2-pdf.png" width="200" alt="Pdf">
+<img src=".github/assets/screenshots/3-comic.png" width="200" alt="Comic">
+<img src=".github/assets/screenshots/4-recent.png" width="200" alt="Recent">
+</p>
+
 ## Features
 
 - **Works fully offline.** DocCtrl doesn't have the internet permission and never goes online. Everything stays on your phone
