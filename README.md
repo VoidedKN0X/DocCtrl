@@ -63,16 +63,6 @@ If the Obtainium button doesn't open the app, add `https://github.com/VoidedKN0X
 
 **Make it your PDF viewer:** open a PDF from your file manager or a download, choose DocCtrl and tap **Always**. To change it later, open your phone's Settings > Apps > Default apps (or the other viewer's **Open by default** page) and clear its defaults.
 
-## Getting started
-
-- **Recent:** tap the open button at the top to pick a document with Android's file picker. It shows here afterwards; tap it to carry on where you were. The ⋮ button on a document opens it with another app or removes it from the list.
-- **Library:** add the folders with your documents (Documents, Download, a books folder) in Settings > Library folders, or with the button on the empty Library tab.
-- **Reading:** tap the page to show or hide the bars. Pinch or double-tap to zoom. The page number at the bottom opens Go to page. The ⋮ menu has contents and bookmarks, all pages, fit, page by page, rotate, page colours, presentation mode, Open with, Share, Save a copy, Print and the document's properties. The search button finds text.
-- **Selecting text:** long-press a word, drag the handles, then **Copy** (or **Whole page**).
-- **E-books:** the ⋮ menu has contents and bookmarks, bigger and smaller text, the serif font and page colours.
-
-Settings and About are behind your profile picture at the top right of every tab.
-
 ## Is it safe to install?
 
 - **Open source.** All of DocCtrl's code is in this repo, under the GPL-3.0 licence. Anyone can read it.
@@ -103,6 +93,16 @@ No camera, storage, location, contacts or notification permission. DocCtrl reads
 
 See [Privacy](#privacy) for what happens to your data.
 
+## Getting started
+
+- **Recent:** tap the open button at the top to pick a document with Android's file picker. It shows here afterwards; tap it to carry on where you were. The ⋮ button on a document opens it with another app or removes it from the list.
+- **Library:** add the folders with your documents (Documents, Download, a books folder) in Settings > Library folders, or with the button on the empty Library tab.
+- **Reading:** tap the page to show or hide the bars. Pinch or double-tap to zoom. The page number at the bottom opens Go to page. The ⋮ menu has contents and bookmarks, all pages, fit, page by page, rotate, page colours, presentation mode, Open with, Share, Save a copy, Print and the document's properties. The search button finds text.
+- **Selecting text:** long-press a word, drag the handles, then **Copy** (or **Whole page**).
+- **E-books:** the ⋮ menu has contents and bookmarks, bigger and smaller text, the serif font and page colours.
+
+Settings and About are behind your profile picture at the top right of every tab.
+
 ## App lock
 
 Turn it on under **Settings > Privacy and security > App lock** (tap your profile picture at the top right, then **Settings**). It's off until you turn it on.
@@ -125,6 +125,10 @@ Turn it on under **Settings > Privacy and security > App lock** (tap your profil
 - The recent documents list is stored encrypted on the phone (AES-256-GCM, with a key protected by the phone's secure hardware). That protects the file if it is ever copied off the phone; it works without a PIN and is separate from the app lock. Settings are an ordinary file: they hold nothing about your documents.
 - DocCtrl is left out of Android's cloud backup and its phone-to-phone transfer, so nothing leaves the phone.
 - Web links in documents open in your browser only after you tap **Open**. The Support, Report a bug, Source code and Licence links on the You page open in your browser, only when you tap them.
+
+## Security
+
+Found a security problem? Please don't open a public issue: [report it privately](https://github.com/VoidedKN0X/DocCtrl/security/advisories/new). [SECURITY.md](SECURITY.md) says what counts, which versions get fixes and how releases are built and protected.
 
 ## What DocCtrl can't do on Android
 
