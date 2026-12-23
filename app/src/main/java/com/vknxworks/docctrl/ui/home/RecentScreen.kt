@@ -69,7 +69,9 @@ import com.vknxworks.docctrl.ui.components.bottomClearance
 import com.vknxworks.docctrl.ui.lock.AppLock
 import com.vknxworks.docctrl.ui.nav.LocalNavigator
 import com.vknxworks.docctrl.ui.nav.ReaderRoute
+import com.vknxworks.docctrl.ui.nav.RecentRoute
 import com.vknxworks.docctrl.ui.nav.SettingsRoute
+import com.vknxworks.docctrl.ui.nav.rememberTabListState
 import com.vknxworks.docctrl.ui.reader.Docs
 import com.vknxworks.docctrl.ui.theme.CtrlColors
 import com.vknxworks.docctrl.ui.theme.CtrlType
@@ -123,7 +125,8 @@ fun RecentScreen() {
                 actionLabel = stringResource(R.string.open_document), onAction = open,
             )
             else -> LazyColumn(
-                Modifier.fillMaxSize(),
+                state = rememberTabListState(RecentRoute),
+                modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = Gutter, end = Gutter, top = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {

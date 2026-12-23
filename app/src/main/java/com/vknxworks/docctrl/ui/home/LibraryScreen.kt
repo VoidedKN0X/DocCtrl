@@ -57,8 +57,10 @@ import com.vknxworks.docctrl.ui.components.MessageView
 import com.vknxworks.docctrl.ui.components.TabTitle
 import com.vknxworks.docctrl.ui.components.bottomClearance
 import com.vknxworks.docctrl.ui.lock.AppLock
+import com.vknxworks.docctrl.ui.nav.LibraryRoute
 import com.vknxworks.docctrl.ui.nav.LocalNavigator
 import com.vknxworks.docctrl.ui.nav.ReaderRoute
+import com.vknxworks.docctrl.ui.nav.rememberTabListState
 import com.vknxworks.docctrl.ui.theme.CtrlColors
 import com.vknxworks.docctrl.ui.theme.CtrlType
 import com.vknxworks.docctrl.ui.theme.Gutter
@@ -124,7 +126,8 @@ fun LibraryScreen() {
                 actionLabel = stringResource(R.string.open_document), onAction = open,
             )
             else -> LazyColumn(
-                Modifier.fillMaxSize(),
+                state = rememberTabListState(LibraryRoute),
+                modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = Gutter, end = Gutter, top = 0.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
