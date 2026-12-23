@@ -79,7 +79,8 @@
     <string name="settings_subtitle">Lezen, bibliotheek, privacy en back-up</string>
     <string name="app_lock_subtitle">Vraag om een app-pincode (en eventueel je vingerafdruk) bij het openen van DocCtrl</string>
     <string name="lock_prompt_subtitle">Je recente documenten en bladwijzers</string>
-    <string name="lock_forgot_body">De pincode kan niet worden hersteld. DocCtrl vergeet je recente documenten, bladwijzers en leesplekken (dat is wat de vergrendeling beschermt), zet de instellingen terug en schakelt de app-vergrendeling uit. Je documenten zelf blijven onaangeroerd.</string>
+    <string name="lock_forgot_body">De pincode kan niet worden hersteld. DocCtrl vergeet je recente documenten, bladwijzers en leesplekken (dat is wat de vergrendeling beschermt), zet de instellingen terug en schakelt de app-vergrendeling uit. Je documenten zelf blijven onaangeroerd. DocCtrl sluit als dat klaar is; open het opnieuw om te beginnen.</string>
+    <string name="lock_erase_failed">De app-vergrendeling staat nog aan: iets kon niet verwijderd worden. Probeer het opnieuw, of wis de opslag van DocCtrl in de instellingen van Android.</string>
     <string name="lock_enable_intro">Minstens %1$d cijfers, anders dan de pincode van je telefoon. Vergeet je hem, dan kun je de app-vergrendeling en de instellingen van DocCtrl resetten.</string>
     <string name="backup_footer">Alleen de instellingen van DocCtrl gaan in het bestand: geen pincode, geen sleutels, geen recente documenten en geen bladwijzers.</string>
     <string name="backup_save">Instellingen opslaan in een bestand</string>

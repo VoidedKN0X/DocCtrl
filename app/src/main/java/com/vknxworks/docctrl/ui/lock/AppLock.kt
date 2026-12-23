@@ -352,7 +352,7 @@ tailrec fun Context.findActivity(): Activity? = when (this) {
 }
 
 /** Whether a lock or PIN screen is showing right now (the window is then always kept out of screenshots). */
-fun lockCovering(vault: LockVault): Boolean = (vault.enabled && !AppLock.unlocked) || AppLock.request != null
+fun lockCovering(vault: LockVault): Boolean = vault.unfinishedReset != null || (vault.enabled && !AppLock.unlocked) || AppLock.request != null
 
 /**
  * Shows [content] only while the app is unlocked (or the lock is off), with the PIN screens for
@@ -362,6 +362,11 @@ fun lockCovering(vault: LockVault): Boolean = (vault.enabled && !AppLock.unlocke
 fun AppLockGate(content: @Composable () -> Unit) {
     val c = LocalContext.current.container
     val vault = c.vault
+    // "Forgot PIN?" is deleting, or was cut off and goes on first: nothing to see until it's done.
+    if (vault.unfinishedReset != null) {
+        Box(Modifier.fillMaxSize())
+        return
+    }
     val activity = LocalContext.current.findActivity()
     if (vault.enabled && !AppLock.unlocked) {
         // Locking as the app closes (Back on the first screen, swiped away) must not open anything on a window
@@ -539,11 +544,11 @@ private fun PinLockScreen() {
                     val a = activity
                     if (!AppLock.screenLockSet(context)) {
                         // No screen lock on the phone to confirm with: reset as before.
-                        scope.launch { c.forgetEverything() }
+                        c.resetLock()
                     } else if (a != null && !a.isFinishing && !a.isDestroyed) {
                         // Only the phone's owner may reset it: confirm with the phone's own screen lock first.
                         AppLock.screenLockAuthenticate(a, onCancel = {}) { error ->
-                            if (error == null) scope.launch { c.forgetEverything() } else message = error
+                            if (error == null) c.resetLock() else message = error
                         }
                     }
                 }) { Text(stringResource(R.string.lock_forgot_confirm), color = CtrlColors.Error) }

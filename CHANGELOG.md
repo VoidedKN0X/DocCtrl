@@ -4,6 +4,13 @@ What changed in each DocCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.5 (2026-12-23)
+
+Checked before this release was published: on a Samsung Galaxy S9 without a screen lock, with a made-up file in the app's storage: a reset with the app closed right after confirming, a reset that was cut off earlier, and updating from 0.1.4 with the app lock on. Not tried: confirming with a phone's screen lock, and a reset with documents in the list.
+
+### Fixed
+- **"Forgot PIN?" now lets Android erase DocCtrl's storage in one go**: recent documents, bookmarks, reading places, settings and the lock together. Before, they were deleted one after another, partly in the background, so closing the app at that moment could leave something behind without a lock. A reset that was cut off is finished at the next start. DocCtrl closes when it's done; your documents aren't touched.
+
 ## v0.1.4 (2026-12-16)
 
 ### Changed

@@ -112,7 +112,8 @@
     <string name="settings_subtitle">Reading, library, privacy and backup</string>
     <string name="app_lock_subtitle">Ask for an app PIN (and optionally your fingerprint) when opening DocCtrl</string>
     <string name="lock_prompt_subtitle">Your recent documents and bookmarks</string>
-    <string name="lock_forgot_body">The PIN can\'t be recovered. DocCtrl will forget your recent documents, bookmarks and reading places (that\'s what the lock protects), reset its settings and turn the app lock off. Your documents themselves aren\'t touched.</string>
+    <string name="lock_forgot_body">The PIN can\'t be recovered. DocCtrl will forget your recent documents, bookmarks and reading places (that\'s what the lock protects), reset its settings and turn the app lock off. Your documents themselves aren\'t touched. DocCtrl closes when that\'s done; open it again to start over.</string>
+    <string name="lock_erase_failed">The app lock is still on: something couldn\'t be deleted. Try again, or clear DocCtrl\'s storage in Android\'s settings.</string>
     <string name="lock_enable_intro">At least %1$d digits, different from your phone\'s PIN. If you forget it, you can reset the app lock and DocCtrl\'s own settings.</string>
     <string name="backup_footer">Only DocCtrl\'s settings go in the file: no PIN, no keys, no recent documents and no bookmarks.</string>
     <string name="backup_save">Save settings to a file</string>

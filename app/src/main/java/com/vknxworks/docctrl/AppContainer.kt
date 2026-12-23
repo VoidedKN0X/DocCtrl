@@ -4,14 +4,15 @@ import android.content.Context
 import com.vknxworks.docctrl.data.RecentsRepository
 import com.vknxworks.docctrl.data.crypto.DataKeyStore
 import com.vknxworks.docctrl.data.crypto.KeystoreWrapper
+import com.vknxworks.docctrl.data.lock.LockReset
 import com.vknxworks.docctrl.data.lock.LockVault
-import com.vknxworks.docctrl.data.settings.AppSettings
 import com.vknxworks.docctrl.data.settings.SettingsRepository
 import com.vknxworks.docctrl.ui.lock.AppLock
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Manual dependency container; one per process. */
@@ -53,14 +54,22 @@ class AppContainer(val context: Context) {
 
     /**
      * "Forgot PIN?": the PIN can't be recovered, and skipping it would make the lock pointless, so what the lock
-     * protects (recent documents, places, bookmarks and page pictures) and every setting are deleted and the lock
-     * turned off. The documents themselves are never touched.
+     * protects (recent documents, places, bookmarks and page pictures) and every setting are erased with the lock.
+     * The documents themselves are never touched.
+     * It is written down before anything goes and finished at the next start when it is cut off ([LockReset]).
      */
-    suspend fun forgetEverything() {
-        recents.clearAll()
-        settings.update { AppSettings() }
-        vault.disable()
-        AppLock.markUnlocked()
+    fun resetLock() {
+        appScope.launch { runReset(LockReset.ERASE) }
+    }
+
+    /** At the start, before anything is shown: finishes a reset that was cut off. */
+    fun finishReset() {
+        vault.unfinishedReset?.let { appScope.launch { runReset(it) } }
+    }
+
+    private suspend fun runReset(what: String) {
+        val ok = LockReset.run(vault, what, eraseAll = { LockReset.eraseApp(context) }) { error("DocCtrl erases everything") }
+        if (!ok) LockReset.tellFailed(context)
     }
 
     fun onLocked() {

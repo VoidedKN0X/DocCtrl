@@ -83,7 +83,8 @@
     <string name="settings_subtitle">Lecture, bibliothèque, confidentialité et sauvegarde</string>
     <string name="app_lock_subtitle">Demander un code PIN de l\'app (et éventuellement votre empreinte) à l\'ouverture de DocCtrl</string>
     <string name="lock_prompt_subtitle">Vos documents récents et vos signets</string>
-    <string name="lock_forgot_body">Le code PIN ne peut pas être récupéré. DocCtrl oubliera vos documents récents, signets et positions de lecture (c\'est ce que protège le verrouillage), réinitialisera ses réglages et désactivera le verrouillage. Vos documents eux-mêmes ne sont pas touchés.</string>
+    <string name="lock_forgot_body">Le code PIN ne peut pas être récupéré. DocCtrl oubliera vos documents récents, signets et positions de lecture (c\'est ce que protège le verrouillage), réinitialisera ses réglages et désactivera le verrouillage. Vos documents eux-mêmes ne sont pas touchés. DocCtrl se ferme ensuite ; rouvrez-la pour recommencer.</string>
+    <string name="lock_erase_failed">Le verrouillage est toujours actif : un élément n\'a pas pu être supprimé. Réessayez, ou effacez le stockage de DocCtrl dans les paramètres Android.</string>
     <string name="lock_enable_intro">Au moins %1$d chiffres, différent du code PIN de votre téléphone. Si vous l\'oubliez, vous pourrez réinitialiser le verrouillage et les réglages de DocCtrl.</string>
     <string name="backup_footer">Seuls les réglages de DocCtrl vont dans le fichier : ni code PIN, ni clés, ni documents récents, ni signets.</string>
     <string name="backup_save">Enregistrer les réglages dans un fichier</string>
