@@ -84,6 +84,9 @@
     <string name="app_lock_subtitle">Beim Öffnen von DocCtrl nach einer App-PIN (und optional deinem Fingerabdruck) fragen</string>
     <string name="lock_prompt_subtitle">Deine zuletzt geöffneten Dokumente und Lesezeichen</string>
     <string name="lock_forgot_body">Die PIN lässt sich nicht wiederherstellen. DocCtrl vergisst deine zuletzt geöffneten Dokumente, Lesezeichen und Lesestellen (das schützt die Sperre), setzt seine Einstellungen zurück und schaltet die App-Sperre aus. Deine Dokumente selbst bleiben unberührt. DocCtrl schließt sich danach; öffne es erneut, um neu zu beginnen.</string>
+    <string name="lock_erase_continue">Weiter</string>
+    <string name="lock_erase_sure_title">Endgültig löschen?</string>
+    <string name="lock_erase_sure_body">Das lässt sich nicht rückgängig machen. Deine zuletzt geöffneten Dokumente, Lesezeichen, Lesestellen und die Einstellungen von DocCtrl sind endgültig weg. Deine Dokumente selbst bleiben.</string>
     <string name="lock_erase_failed">Die App-Sperre ist noch an: Etwas konnte nicht gelöscht werden. Versuche es erneut oder lösche den Speicher von DocCtrl in den Android-Einstellungen.</string>
     <string name="lock_enable_intro">Mindestens %1$d Ziffern, anders als die PIN deines Telefons. Wenn du sie vergisst, kannst du die App-Sperre und die Einstellungen von DocCtrl zurücksetzen.</string>
     <string name="backup_footer">Nur die Einstellungen von DocCtrl kommen in die Datei: keine PIN, keine Schlüssel, keine zuletzt geöffneten Dokumente und keine Lesezeichen.</string>
