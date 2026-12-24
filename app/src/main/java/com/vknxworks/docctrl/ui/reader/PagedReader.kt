@@ -206,6 +206,9 @@ fun PagedReader(doc: PagedDoc, file: DocFile, startPage: Int) {
 
     var selection by remember { mutableStateOf<Selection?>(null) }
     var bookmarks by remember { mutableStateOf(recent?.bookmarks ?: emptyList()) }
+    // The list couldn't be opened at first and can now: its bookmarks join the ones made meanwhile.
+    val listShut by c.recents.unreadable.collectAsStateWithLifecycle()
+    LaunchedEffect(listShut) { if (!listShut) c.recents.get(uri)?.let { bookmarks = it.bookmarks } }
 
     // What PdfRenderer and the file say about each page: links and fields, notes and what links really do.
     val infos = remember { mutableStateMapOf<Int, PageInfo>() }

@@ -39,6 +39,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.vknxworks.docctrl.R
+import com.vknxworks.docctrl.container
 import com.vknxworks.docctrl.data.doc.Book
 import com.vknxworks.docctrl.data.doc.ImageDoc
 import com.vknxworks.docctrl.data.doc.IncompleteBookException
@@ -55,7 +56,9 @@ import com.vknxworks.docctrl.ui.nav.LocalNavigator
 import com.vknxworks.docctrl.ui.nav.ReaderRoute
 import com.vknxworks.docctrl.ui.theme.CtrlColors
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 private sealed class Loaded {
     data object Loading : Loaded()
@@ -76,6 +79,8 @@ fun ReaderScreen(route: ReaderRoute) {
     val uri = remember { Uri.parse(route.uri) }
 
     LaunchedEffect(attempt) {
+        // Opened from another app, right at the start: where you were is read first. Never waited for long.
+        withTimeoutOrNull(3_000) { context.container.recents.ready.first { it } }
         state = withContext(Dispatchers.IO) {
             val file = Docs.describe(context, uri, route.name) ?: return@withContext Loaded.Failed(R.string.open_failed)
             when (file.kind) {

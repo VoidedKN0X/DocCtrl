@@ -173,6 +173,7 @@ private fun RecentsGroup(settings: AppSettings) {
     val context = LocalContext.current
     val c = context.container
     val list by c.recents.list.collectAsStateWithLifecycle()
+    val aside by c.recents.aside.collectAsStateWithLifecycle()
     var confirmClear by remember { mutableStateOf(false) }
     Group(stringResource(R.string.group_recents)) {
         GroupSwitch(
@@ -185,13 +186,13 @@ private fun RecentsGroup(settings: AppSettings) {
             stringResource(R.string.clear_recents),
             stringResource(R.string.clear_recents_sub),
             icon = Icons.Outlined.DeleteSweep,
-            onClick = if (list.isNotEmpty()) ({ confirmClear = true }) else null,
+            onClick = if (list.isNotEmpty() || aside) ({ confirmClear = true }) else null,
         )
     }
     if (confirmClear) {
         ConfirmDialog(
             title = stringResource(R.string.clear_recents_title),
-            body = stringResource(R.string.clear_recents_sub),
+            body = stringResource(R.string.clear_recents_sub) + if (aside) ". " + stringResource(R.string.clear_recents_aside) else "",
             confirm = stringResource(R.string.clear),
             onDismiss = { confirmClear = false },
             onConfirm = {

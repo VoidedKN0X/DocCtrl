@@ -289,4 +289,24 @@
     <string name="network">Netzwerk</string>
     <string name="network_sub">Nicht genutzt: DocCtrl hat keine Internetberechtigung</string>
     <string name="privacy_footer">DocCtrl kann nicht online gehen: Es hat keine Internetberechtigung, und Skripte in Dokumenten laufen nie. Links zu Websites öffnen sich erst in deinem Browser, wenn du es bestätigst.</string>
+    <string name="lock_key_lost">Deine PIN ist nicht falsch: Dieses Smartphone kann den sicheren Schlüssel dahinter nicht mehr verwenden. Das kann nach einem Update des Smartphones passieren. Es wurde nichts gelöscht.</string>
+    <string name="lock_key_lost_fingerprint">Entsperre mit deinem Fingerabdruck und wähle dann erneut eine PIN. Es darf dieselbe sein.</string>
+    <string name="lock_key_lost_forgot">Ein späteres Telefon-Update kann den Schlüssel zurückbringen. Ohne ihn hilft nur \"PIN vergessen?\"; dort steht zuerst, was gelöscht wird.</string>
+    <string name="lock_key_lost_reset">Du kannst die Sperre zurücksetzen und deine Daten behalten.</string>
+    <string name="lock_key_still_lost">Der Schlüssel ist weiterhin nicht verwendbar.</string>
+    <string name="lock_lost_fingerprint_changed">Auf diesem Smartphone wurde ein Fingerabdruck hinzugefügt oder entfernt, deshalb kann auch der Fingerabdruck die Sperre nicht öffnen.</string>
+    <string name="lock_lost_fingerprint_failed">Dein Fingerabdruck konnte die Sperre nicht öffnen. Es wurde nichts geändert. Versuche es erneut oder starte zuerst das Smartphone neu.</string>
+    <string name="lock_no_answer">Der sichere Speicher des Smartphones hat nicht geantwortet, deshalb konnte deine PIN nicht geprüft werden. Das zählt nicht als Fehlversuch. Versuche es gleich noch einmal. Passiert das immer wieder, starte das Smartphone neu.</string>
+    <string name="lock_renew_intro">Der Fingerabdruck hat die Sperre geöffnet, und nichts ging verloren. Wähle eine PIN mit mindestens %1$d Ziffern; dieselbe wie bisher ist in Ordnung.</string>
+    <string name="lock_renew_intro_reset">Wähle eine PIN mit mindestens %1$d Ziffern; dieselbe wie zuvor ist in Ordnung.</string>
+    <string name="lock_renew_title">Wähle deine PIN erneut</string>
+    <string name="lock_reset_keep">Sperre zurücksetzen, Daten behalten</string>
+    <string name="lock_reset_keep_body">Alles, was DocCtrl speichert, bleibt. Nur das Entsperren per Fingerabdruck geht aus (in den Einstellungen wieder einschalten). Du bestätigst mit der Displaysperre deines Telefons und wählst dann eine neue PIN.</string>
+    <string name="lock_reset_keep_confirm">Zurücksetzen</string>
+    <string name="lock_try_again">Erneut versuchen</string>
+    <string name="lock_try_pin">Trotzdem die PIN eingeben</string>
+    <string name="recents_unreadable">Deine zuletzt geöffneten Dokumente lassen sich gerade nicht öffnen: Der sichere Speicher des Smartphones gibt den Schlüssel nicht heraus. Das kann nach einem Update des Smartphones passieren. Es wurde nichts gelöscht. Du kannst weiterlesen; neue Stellen und Lesezeichen kommen zur Liste, sobald sie sich wieder öffnet. Tippe, um es erneut zu versuchen.</string>
+    <string name="recents_aside">Eine frühere Liste zuletzt geöffneter Dokumente mit Stellen und Lesezeichen ist verschlüsselt und lässt sich nicht öffnen. Sie bleibt erhalten, wird nicht gelöscht und kommt von selbst zurück, falls der Schlüssel je wieder funktioniert. Ohne den Schlüssel kann sie kein App-Update öffnen.</string>
+    <string name="clear_recents_aside">Auch die frühere Liste, die sich gerade nicht öffnen lässt, wird gelöscht.</string>
+    <string name="not_saved">Noch nicht gespeichert: Der sichere Speicher des Smartphones gibt den Schlüssel nicht heraus. DocCtrl versucht es weiter, solange es offen ist.</string>
 </resources>

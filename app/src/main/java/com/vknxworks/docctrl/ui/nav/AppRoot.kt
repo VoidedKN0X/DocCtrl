@@ -130,6 +130,8 @@ private fun MainScaffold() {
     }
 
     CompositionLocalProvider(LocalNavigator provides navigator) {
+        // One navigation host for both layouts: turning the phone keeps the page you were on and what you typed.
+        val host = remember(navController) { androidx.compose.runtime.movableContentOf { AppNavHost(navController) } }
         BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).pulseGlow(LocalCtrlColors.current.isDark).windowInsetsPadding(sideInsets())) {
             // Tablets and unfolded foldables: a side rail. A phone on its side keeps the rail on the main tabs only:
             // the reader and other pushed screens get the whole width.
@@ -159,11 +161,11 @@ private fun MainScaffold() {
                         }
                         Spacer(Modifier.weight(1f))
                     }
-                    Box(Modifier.weight(1f).fillMaxHeight().navigationBarsPadding()) { AppNavHost(navController) }
+                    Box(Modifier.weight(1f).fillMaxHeight().navigationBarsPadding()) { host() }
                 }
             } else {
                 PhoneLayout(
-                    navController = navController,
+                    host = host,
                     showTabs = selectedIndex >= 0,
                     selectedIndex = selectedIndex,
                     onSelect = ::selectTab,
@@ -181,7 +183,7 @@ private fun MainScaffold() {
  */
 @Composable
 private fun PhoneLayout(
-    navController: NavHostController,
+    host: @Composable () -> Unit,
     showTabs: Boolean,
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
@@ -191,7 +193,7 @@ private fun PhoneLayout(
 
     CompositionLocalProvider(LocalBottomClearance provides if (showTabs) overlayHeight else 0.dp) {
         Box(Modifier.fillMaxSize()) {
-            AppNavHost(navController)
+            host()
             AnimatedVisibility(
                 visible = showTabs,
                 enter = fadeIn() + slideInVertically { it / 2 },

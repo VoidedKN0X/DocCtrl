@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.automirrored.outlined.Article
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.FileOpen
@@ -60,6 +61,7 @@ import com.vknxworks.docctrl.container
 import com.vknxworks.docctrl.data.Recent
 import com.vknxworks.docctrl.data.doc.Kind
 import com.vknxworks.docctrl.data.doc.Kinds
+import com.vknxworks.docctrl.ui.components.WarningCard
 import com.vknxworks.docctrl.ui.components.CtrlBottomSheet
 import com.vknxworks.docctrl.ui.components.CtrlSquareButton
 import com.vknxworks.docctrl.ui.components.GroupRow
@@ -114,6 +116,14 @@ fun RecentScreen() {
     Column(Modifier.fillMaxSize()) {
         TabTitle(stringResource(R.string.tab_recent), Modifier.statusBarsPadding()) {
             CtrlSquareButton(Icons.Outlined.FileOpen, stringResource(R.string.open_document), open)
+        }
+        val shut by c.recents.unreadable.collectAsStateWithLifecycle()
+        val aside by c.recents.aside.collectAsStateWithLifecycle()
+        if (shut || aside) {
+            WarningCard(
+                stringResource(if (shut) R.string.recents_unreadable else R.string.recents_aside), Icons.Outlined.Lock,
+                Modifier.padding(horizontal = Gutter, vertical = 6.dp).then(if (shut) Modifier.clickable { c.recents.retry() } else Modifier),
+            )
         }
         when {
             !settings.rememberRecents && list.isEmpty() -> MessageView(

@@ -4,6 +4,21 @@ What changed in each DocCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.7 (2026-12-24)
+
+Checked on a test phone (Galaxy S9) with test builds of 0.1.6 and this version and made-up documents, without a crash. In 0.1.6, one start in which the key didn't answer put the list away for good, and the next document was saved unencrypted; after the update both were there, encrypted, also when the app was stopped at each step of the change of keys, and the PIN still worked. With a key that doesn't answer or doesn't work, DocCtrl said so above the recent documents and the old list stayed on the phone; what was read after that joined it again when the old key worked. With the PIN's key gone, a new PIN could be chosen after the fingerprint and after the phone's screen lock, and the list stayed. A half typed page number was still there after turning the phone and back. That phone has no separate security chip, so the faults themselves, the fingerprint and the screen lock were imitated.
+
+### Fixed
+- **A way back in when a phone update broke the key behind your PIN.** Some phones lose the key behind the PIN when the system is updated, and then refuse the right PIN. DocCtrl now says so, and lets you in with your fingerprint or by resetting the lock with your phone's screen lock; you then choose a PIN again. Your recent documents, bookmarks and settings stay.
+- **Your recent documents, places and bookmarks no longer vanish when the phone's secure storage doesn't give the key.** Earlier versions put the list aside after one failed try and started without it. Nothing was deleted: a list that was put aside comes back by itself when the key works, together with what you read since. If the key is really lost, no app can open that list any more; DocCtrl says so and starts a new one.
+- **The list is never saved unencrypted any more.** Earlier versions did that when there was no key. A list saved that way is encrypted as soon as there is a key.
+- **Turning the phone keeps the page you were on,** and what you were typing.
+
+### Behind the scenes
+- The key no longer depends on the phone's separate security chip; a key that still works moves over by itself.
+- A document opened from another app waits until the list of recent documents has been read, so its place is always known.
+- A save that can't be put in its place no longer removes the copy that was there.
+
 ## v0.1.6 (2026-12-23)
 
 Checked before this release was published, with test builds on a Samsung Galaxy S9 without a screen lock and a made-up PDF: updating from 0.1.5 with the app lock on keeps the document under Recent; Cancel on the second question goes back to the PIN with everything still there; after "Delete everything and reset", with the app closed at that very moment, DocCtrl starts fresh. Going to the top was only checked in the code: the test phone had too few documents to scroll. Not tried: confirming a reset with the phone's own screen lock.

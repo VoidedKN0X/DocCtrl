@@ -172,6 +172,9 @@ fun BookReader(book: Book, file: DocFile, startChapter: Int) {
     var chrome by remember { mutableStateOf(true) }
     var popup by remember { mutableStateOf<BookPopup?>(null) }
     var bookmarks by remember { mutableStateOf(recent?.bookmarks ?: emptyList()) }
+    // The list couldn't be opened at first and can now: its bookmarks join the ones made meanwhile.
+    val listShut by c.recents.unreadable.collectAsStateWithLifecycle()
+    LaunchedEffect(listShut) { if (!listShut) c.recents.get(uri)?.let { bookmarks = it.bookmarks } }
     val back = remember { mutableStateOf(listOf<Int>()) }
     val start = if (startChapter >= 0) indexOf(startChapter, 0) else indexOf(recent?.page ?: 0, recent?.block ?: 0)
     val list = rememberLazyListState(start)

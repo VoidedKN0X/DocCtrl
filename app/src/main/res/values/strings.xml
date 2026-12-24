@@ -318,4 +318,24 @@
     <string name="network">Network</string>
     <string name="network_sub">Not used: DocCtrl has no internet permission</string>
     <string name="privacy_footer">DocCtrl can\'t go online: it has no internet permission, and scripts in documents never run. Links to websites open in your browser only after you say so.</string>
+    <string name="lock_key_lost">Your PIN isn\'t wrong: this phone can\'t use the secure key behind it any more. That can happen after a phone update. Nothing was deleted.</string>
+    <string name="lock_key_lost_fingerprint">Unlock with your fingerprint, then choose a PIN again. It can be the same one.</string>
+    <string name="lock_key_lost_forgot">A later phone update may bring the key back. Without it, the only way in is \"Forgot PIN?\"; it says first what it erases.</string>
+    <string name="lock_key_lost_reset">You can reset the lock and keep your data.</string>
+    <string name="lock_key_still_lost">The key still can\'t be used.</string>
+    <string name="lock_lost_fingerprint_changed">A fingerprint was added or removed on this phone, so the fingerprint can\'t open the lock either.</string>
+    <string name="lock_lost_fingerprint_failed">Your fingerprint couldn\'t open the lock. Nothing was changed. Try again, or restart the phone first.</string>
+    <string name="lock_no_answer">The phone\'s secure storage didn\'t answer, so your PIN couldn\'t be checked. This doesn\'t count as a wrong try. Try again in a moment. If this keeps happening, restart the phone.</string>
+    <string name="lock_renew_intro">The fingerprint opened the lock and nothing was lost. Choose a PIN of at least %1$d digits; the same one as before is fine.</string>
+    <string name="lock_renew_intro_reset">Choose a PIN of at least %1$d digits; the same one as before is fine.</string>
+    <string name="lock_renew_title">Choose your PIN again</string>
+    <string name="lock_reset_keep">Reset the lock, keep your data</string>
+    <string name="lock_reset_keep_body">Everything DocCtrl keeps stays. Only fingerprint unlock goes (turn it on again in Settings). You confirm with your phone\'s screen lock, then choose a new PIN.</string>
+    <string name="lock_reset_keep_confirm">Reset the lock</string>
+    <string name="lock_try_again">Try again</string>
+    <string name="lock_try_pin">Enter the PIN anyway</string>
+    <string name="recents_unreadable">Your recent documents can\'t be opened now: the phone\'s secure storage doesn\'t give the key. That can happen after a phone update. Nothing was deleted. You can go on reading; new places and bookmarks join the list when it opens again. Tap to try again.</string>
+    <string name="recents_aside">An earlier list of recent documents, with its places and bookmarks, is encrypted and can\'t be opened. It is kept, not deleted, and comes back by itself if the key ever works again. Without the key, no app update can open it.</string>
+    <string name="clear_recents_aside">That includes the earlier list that can\'t be opened now.</string>
+    <string name="not_saved">Not saved yet: the phone\'s secure storage doesn\'t give the key. DocCtrl keeps trying while it is open.</string>
 </resources>

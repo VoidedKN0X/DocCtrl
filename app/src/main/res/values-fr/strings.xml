@@ -289,4 +289,24 @@
     <string name="network">Réseau</string>
     <string name="network_sub">Non utilisé : DocCtrl n\'a pas l\'autorisation Internet</string>
     <string name="privacy_footer">DocCtrl ne peut pas aller en ligne : il n\'a pas l\'autorisation Internet et les scripts des documents ne sont jamais exécutés. Les liens vers des sites web s\'ouvrent dans votre navigateur seulement si vous le confirmez.</string>
+    <string name="lock_key_lost">Votre code n\'est pas faux : ce téléphone ne peut plus utiliser la clé sécurisée qui se trouve derrière. Cela peut arriver après une mise à jour du téléphone. Rien n\'a été supprimé.</string>
+    <string name="lock_key_lost_fingerprint">Déverrouillez avec votre empreinte, puis choisissez à nouveau un code PIN. Il peut être le même.</string>
+    <string name="lock_key_lost_forgot">Une prochaine mise à jour du téléphone peut faire revenir la clé. Sans elle, il ne reste que \"Code PIN oublié ?\", qui indique d\'abord ce qu\'il efface.</string>
+    <string name="lock_key_lost_reset">Vous pouvez réinitialiser le verrou et garder vos données.</string>
+    <string name="lock_key_still_lost">La clé est toujours inutilisable.</string>
+    <string name="lock_lost_fingerprint_changed">Une empreinte a été ajoutée ou supprimée sur ce téléphone, l\'empreinte ne peut donc pas non plus ouvrir le verrouillage.</string>
+    <string name="lock_lost_fingerprint_failed">Votre empreinte n\'a pas pu ouvrir le verrouillage. Rien n\'a été modifié. Réessayez, ou redémarrez d\'abord le téléphone.</string>
+    <string name="lock_no_answer">Le stockage sécurisé du téléphone n\'a pas répondu, votre code PIN n\'a donc pas pu être vérifié. Cela ne compte pas comme une erreur. Réessayez dans un instant. Si cela se reproduit, redémarrez le téléphone.</string>
+    <string name="lock_renew_intro">L\'empreinte a ouvert le verrouillage et rien n\'est perdu. Choisissez un code PIN d\'au moins %1$d chiffres ; le même qu\'avant convient.</string>
+    <string name="lock_renew_intro_reset">Choisissez un code PIN d\'au moins %1$d chiffres ; le même qu\'avant convient.</string>
+    <string name="lock_renew_title">Choisissez à nouveau votre code PIN</string>
+    <string name="lock_reset_keep">Réinitialiser le verrou, garder vos données</string>
+    <string name="lock_reset_keep_body">Tout ce que DocCtrl garde reste. Seul le déverrouillage par empreinte est désactivé (réactivez-le dans les réglages). Vous confirmez avec le verrouillage d\'écran du téléphone, puis choisissez un nouveau code PIN.</string>
+    <string name="lock_reset_keep_confirm">Réinitialiser</string>
+    <string name="lock_try_again">Réessayer</string>
+    <string name="lock_try_pin">Saisir quand même le code PIN</string>
+    <string name="recents_unreadable">Vos documents récents ne peuvent pas être ouverts pour l\'instant : le stockage sécurisé du téléphone ne donne pas la clé. Cela peut arriver après une mise à jour du téléphone. Rien n\'a été supprimé. Vous pouvez continuer à lire ; les nouvelles positions et les nouveaux signets rejoindront la liste quand elle s\'ouvrira. Touchez pour réessayer.</string>
+    <string name="recents_aside">Une ancienne liste de documents récents, avec ses positions et ses signets, est chiffrée et ne peut pas être ouverte. Elle est conservée, pas supprimée, et revient toute seule si la clé fonctionne à nouveau un jour. Sans la clé, aucune mise à jour de l\'app ne peut l\'ouvrir.</string>
+    <string name="clear_recents_aside">L\'ancienne liste qui ne peut pas être ouverte est effacée aussi.</string>
+    <string name="not_saved">Pas encore enregistré : le stockage sécurisé du téléphone ne donne pas la clé. DocCtrl continue d\'essayer tant qu\'il est ouvert.</string>
 </resources>

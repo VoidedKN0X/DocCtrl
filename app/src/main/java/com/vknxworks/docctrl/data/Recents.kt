@@ -1,16 +1,14 @@
 package com.vknxworks.docctrl.data
 
-import android.content.Context
 import com.vknxworks.docctrl.data.crypto.DataKeyStore
-import com.vknxworks.docctrl.data.crypto.SealedFile
+import com.vknxworks.docctrl.data.crypto.Kept
+import com.vknxworks.docctrl.data.crypto.KeptFile
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
@@ -62,61 +60,89 @@ object RecentList {
         val old = list.firstOrNull { it.uri == uri } ?: Recent(uri)
         val changed = f(old).copy(uri = uri)
         val all = (listOf(changed) + list.filter { it.uri != uri }).sortedByDescending { it.opened }
-        return all.take(MAX) to all.drop(MAX)
+        // A list that an old one joined can be longer: it keeps that length, and doesn't lose all of the rest at once.
+        val room = maxOf(MAX, list.size)
+        return all.take(room) to all.drop(room)
+    }
+
+    /** [now] with what [older], a list that couldn't be opened for a while, knows besides it. */
+    fun join(now: List<Recent>, older: List<Recent>): List<Recent> {
+        val before = older.associateBy { it.uri }
+        return (now.map { n -> before[n.uri]?.let { join(n, it) } ?: n } + older.filter { o -> now.none { it.uri == o.uri } }).sortedByDescending { it.opened }
+    }
+
+    /** The same document in both. It opened at its start when its place wasn't known: that doesn't replace the place. */
+    private fun join(now: Recent, older: Recent): Recent {
+        val marks = (now.bookmarks + older.bookmarks).distinctBy { it.page to it.block }.sortedWith(compareBy({ it.page }, { it.block }))
+        return if (now.page == 0 && now.block == 0) older.copy(name = now.name.ifEmpty { older.name }, opened = maxOf(now.opened, older.opened), bookmarks = marks)
+        else now.copy(bookmarks = marks)
     }
 }
 
 /**
  * Recent documents, each with the page you were on, its zoom, rotation and your bookmarks, in a JSON file in
- * DocCtrl's private storage, encrypted at rest with the app's data key ([DataKeyStore], [SealedFile]); and a
+ * DocCtrl's private storage, encrypted at rest with the app's data key and never written unencrypted ([Kept]); and a
  * small picture of each one's first page in the cache. Nothing is written while "Remember recent documents" is off.
  *
- * A sealed file that can't be opened (the key in the phone's secure storage is gone, or the file is damaged)
- * is never overwritten: it is moved aside as `recents.json.unreadable` and a new list starts. "Clear recent
- * documents" deletes it too.
+ * Documents open without this list. While it can't be opened, new places and bookmarks are kept in memory and join it
+ * once it opens. If its key is really lost it is kept aside, a new list starts, and it still joins if it ever opens
+ * again. "Clear recent documents" deletes it too.
  */
-class RecentsRepository(context: Context, private val scope: CoroutineScope, private val keys: DataKeyStore, private val enabled: () -> Boolean) {
-    private val dir: File = context.filesDir
-    private val file = File(dir, FILE)
-    private val tmp = File(dir, TMP)
-    private val thumbs = File(context.cacheDir, "thumbs")
-    private val json = Json { ignoreUnknownKeys = true }
-    private val serializer = ListSerializer(Recent.serializer())
-    private val lock = Mutex()
-    private var loaded = false
-    private var blocked = false
-
+class RecentsRepository(
+    private val dir: File,
+    cacheDir: File,
+    private val scope: CoroutineScope,
+    keys: DataKeyStore,
+    onNotSaved: () -> Unit = {},
+    retries: List<Long>? = null,
+    private val enabled: () -> Boolean,
+) {
+    private val thumbs = File(cacheDir, "thumbs")
     private val _list = MutableStateFlow<List<Recent>>(emptyList())
+    private val kept = file(dir, keys).let { f ->
+        if (retries == null) Kept(f, emptyList(), keys, scope, onChange = { _list.value = it }, goOn = true, onNotSaved = onNotSaved)
+        else Kept(f, emptyList(), keys, scope, onChange = { _list.value = it }, goOn = true, onNotSaved = onNotSaved, retries = retries)
+    }
 
     /** Newest first. */
     val list: StateFlow<List<Recent>> = _list.asStateFlow()
-
-    private val _ready = MutableStateFlow(false)
-    val ready: StateFlow<Boolean> = _ready.asStateFlow()
+    /** The list has been read, or can't be opened. */
+    val ready: StateFlow<Boolean> = kept.ready
+    /** The list can't be opened now. What you do meanwhile joins it later. */
+    val unreadable: StateFlow<Boolean> = kept.unreadable
+    /** There is an earlier list that can't be opened: the one in use, or one kept aside. */
+    val aside: StateFlow<Boolean> = kept.aside
 
     init {
-        scope.launch(Dispatchers.IO) { lock.withLock { loadLocked() } }
+        kept.start()
     }
 
     fun get(uri: String): Recent? = _list.value.firstOrNull { it.uri == uri }
 
+    /** "Try again". */
+    fun retry() = kept.retry()
+
     /** Changes (or adds) the entry for [uri]. Does nothing while recents are off. */
     fun update(uri: String, f: (Recent) -> Recent) {
         if (!enabled()) return
-        val (kept, dropped) = RecentList.update(_list.value, uri, f)
-        dropped.forEach { thumbFile(it.uri).delete() }
-        save(kept)
+        kept.post { now ->
+            val (left, dropped) = RecentList.update(now, uri, f)
+            dropped.forEach { thumbFile(it.uri).delete() }
+            left
+        }
     }
 
     fun remove(uri: String) {
         thumbFile(uri).delete()
-        save(_list.value.filter { it.uri != uri })
+        kept.post { now -> now.filter { it.uri != uri } }
     }
 
-    /** Forgets every recent document, place, bookmark and page picture. */
+    /** Forgets every recent document, place, bookmark and page picture, also a list that can't be opened. */
     fun clearAll() {
-        thumbs.listFiles()?.forEach { it.delete() }
-        save(emptyList(), dropAside = true)
+        scope.launch(Dispatchers.IO) {
+            thumbs.listFiles()?.forEach { it.delete() }
+            kept.wipe()
+        }
     }
 
     /** The first page's picture for [uri]. */
@@ -126,68 +152,13 @@ class RecentsRepository(context: Context, private val scope: CoroutineScope, pri
         return File(thumbs, "$h.png")
     }
 
-    private fun save(list: List<Recent>, dropAside: Boolean = false) {
-        _list.value = list
-        scope.launch(Dispatchers.IO) {
-            lock.withLock {
-                if (dropAside) {
-                    dir.listFiles().orEmpty().filter { it.name.startsWith(ASIDE) }.forEach { it.delete() }
-                    blocked = false
-                }
-                loadLocked()
-                if (blocked) return@withLock
-                write(_list.value)
-            }
-        }
-    }
-
-    private fun loadLocked() {
-        if (loaded) return
-        loaded = true
-        val fromFile = runCatching { readFile() }.getOrNull().orEmpty()
-        if (fromFile.isNotEmpty()) {
-            _list.value = (_list.value + fromFile).distinctBy { it.uri }.sortedByDescending { it.opened }.take(RecentList.MAX)
-        }
-        _ready.value = true
-    }
-
-    private fun readFile(): List<Recent>? {
-        if (!file.exists()) return null
-        val bytes = file.readBytes()
-        if (SealedFile.isSealed(bytes)) {
-            val key = keys.get(create = false)
-            val plain = key?.let { runCatching { SealedFile.open(it, bytes) }.getOrNull() }
-            if (plain == null) {
-                val moved = runCatching {
-                    var aside = File(dir, ASIDE)
-                    if (aside.exists()) aside = File(dir, "$ASIDE.${System.currentTimeMillis()}")
-                    file.renameTo(aside)
-                }.getOrDefault(false)
-                if (!moved) blocked = true
-                return null
-            }
-            return decode(plain)
-        }
-        return decode(bytes)
-    }
-
-    private fun decode(plain: ByteArray): List<Recent>? =
-        runCatching { json.decodeFromString(serializer, String(plain, Charsets.UTF_8)) }.getOrNull()
-
-    private fun write(list: List<Recent>): Boolean = runCatching {
-        if (list.isEmpty()) {
-            file.delete()
-        } else {
-            val plain = json.encodeToString(serializer, list).toByteArray(Charsets.UTF_8)
-            val sealed = keys.get(create = true)?.let { SealedFile.sealChecked(it, plain) }
-            SealedFile.writeAtomic(file, tmp, sealed ?: plain)
-        }
-        true
-    }.getOrDefault(false)
-
     companion object {
-        private const val FILE = "recents.json"
-        private const val TMP = "recents.json.tmp"
-        private const val ASIDE = "recents.json.unreadable"
+        private val json = Json { ignoreUnknownKeys = true }
+        private val serializer = ListSerializer(Recent.serializer())
+
+        fun file(dir: File, keys: DataKeyStore) = KeptFile(
+            dir, "recents.json", keys, emptyList(),
+            decode = { json.decodeFromString(serializer, it) }, encode = { json.encodeToString(serializer, it) }, merge = RecentList::join,
+        )
     }
 }
