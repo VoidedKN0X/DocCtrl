@@ -130,7 +130,7 @@ fun RecentScreen() {
                 Icons.Outlined.History, stringResource(R.string.recents_off), stringResource(R.string.recents_off_body),
                 actionLabel = stringResource(R.string.settings), onAction = { nav.navigate(SettingsRoute) },
             )
-            list.isEmpty() -> MessageView(
+            list.isEmpty() -> if (!shut && !aside) MessageView(
                 Icons.AutoMirrored.Outlined.Article, stringResource(R.string.nothing_read), stringResource(R.string.nothing_read_body),
                 actionLabel = stringResource(R.string.open_document), onAction = open,
             )

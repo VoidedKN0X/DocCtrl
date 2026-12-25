@@ -4,6 +4,22 @@ What changed in each DocCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.8 (2026-12-25)
+
+Checked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones and made-up documents, without internet and without a crash. **Done with taps:** the PIN after the update from 0.1.7 with the app lock on, where the recent document and its bookmark stayed; turning the lock off and on again; "Try again" and "Start over" after damaged settings, which 0.1.7 silently replaced by the standard ones and this version says and keeps; "Forgot PIN?" to the end; and in a PDF, adding two bookmarks and removing one, still right after a restart. **Damaged or blocked with test commands:** the settings; the lock file, where the PIN still worked; and the key of the recent list, busy and lost, where "Recent" said that the list can't be opened, no longer said "Nothing read yet", and the old documents came back beside a new one when the key worked again. **Only in automatic tests:** a full storage, a lock that can't be turned off or reset because nothing can be saved, both lock files damaged, and a bookmark that changes just when the list opens again. **Only read in the code:** the copy of a filled-in form after Android closed DocCtrl, and the export of settings. **Not tried:** opening documents from other apps, a phone that really lost its keys, and a real fingerprint.
+
+### Fixed
+- **Settings that can't be read are no longer taken for the standard ones.** DocCtrl says so and lets you try again or start over. Until then DocCtrl hides itself in screenshots and recent apps and remembers no documents, and nothing is written over the damaged file.
+- **A damaged lock file no longer turns the app lock off.** DocCtrl keeps a second copy, and your PIN is checked with that. If both can't be read, the app stays locked.
+- Turning the app lock off only counts once that is saved. When it can't be, the lock stays on, your PIN keeps working and DocCtrl says so.
+- An exported settings file always holds your own settings, also when Android ended DocCtrl while you were choosing where to save it.
+- **A copy of a filled-in form is never saved without your entries.** When Android closed DocCtrl while you picked the file, the entries were lost, but the copy was still written and "Saved" shown. Now nothing is written, and DocCtrl asks you to fill in the form again.
+- "Recent" no longer says "Nothing read yet" while your list can't be opened. It only says that the list is kept.
+- A bookmark you add or remove just when your list opens again no longer costs the other bookmarks of that document.
+
+### Good to know
+- While your list can't be opened, an open document still says "No bookmarks", and not that earlier ones can't be read now. They are kept, and join the new ones when the list opens again. A next version will say so there.
+
 ## v0.1.7 (2026-12-24)
 
 Checked on a test phone (Galaxy S9) with test builds of 0.1.6 and this version and made-up documents, without a crash. In 0.1.6, one start in which the key didn't answer put the list away for good, and the next document was saved unencrypted; after the update both were there, encrypted, also when the app was stopped at each step of the change of keys, and the PIN still worked. With a key that doesn't answer or doesn't work, DocCtrl said so above the recent documents and the old list stayed on the phone; what was read after that joined it again when the old key worked. With the PIN's key gone, a new PIN could be chosen after the fingerprint and after the phone's screen lock, and the list stayed. A half typed page number was still there after turning the phone and back. That phone has no separate security chip, so the faults themselves, the fingerprint and the screen lock were imitated.

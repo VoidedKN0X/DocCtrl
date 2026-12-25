@@ -389,7 +389,7 @@ fun BookReader(book: Book, file: DocFile, startChapter: Int) {
         BookPopup.Colours -> ColoursSheet(colours, onDismiss = { popup = null }) { k -> popup = null; colours = k; ownColours = k.key }
         BookPopup.Contents -> BookContents(book, bookmarks, onDismiss = { popup = null }, onGo = { ch, b -> popup = null; go(indexOf(ch, b)) }) { b ->
             bookmarks = bookmarks - b
-            c.recents.update(uri) { it.copy(bookmarks = bookmarks) }
+            c.recents.update(uri) { it.without { m -> m == b } }
         }
         BookPopup.Details -> BookDetails(book, file) { popup = null }
         BookPopup.AddBookmark -> {
@@ -401,8 +401,9 @@ fun BookReader(book: Book, file: DocFile, startChapter: Int) {
                 onDismiss = { popup = null },
             ) { name ->
                 popup = null
-                bookmarks = (bookmarks + Bookmark(at.chapter, name, System.currentTimeMillis(), at.block)).sortedWith(compareBy({ it.page }, { it.block }))
-                c.recents.update(uri) { it.copy(bookmarks = bookmarks) }
+                val mark = Bookmark(at.chapter, name, System.currentTimeMillis(), at.block)
+                bookmarks = (bookmarks + mark).sortedWith(compareBy({ it.page }, { it.block }))
+                c.recents.update(uri) { it.plus(mark) }
                 Toast.makeText(context, R.string.bookmark_added, Toast.LENGTH_SHORT).show()
             }
         }

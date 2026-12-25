@@ -1,6 +1,9 @@
 package com.vknxworks.docctrl.ui.reader
 
+import android.content.Context
 import android.graphics.pdf.models.FormWidgetInfo
+import android.net.Uri
+import android.provider.DocumentsContract
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -70,6 +73,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
@@ -314,8 +318,9 @@ fun PagedReader(doc: PagedDoc, file: DocFile, startPage: Int) {
             return
         }
         if (bookmarks.any { it.page == page }) {
-            bookmarks = bookmarks.filter { it.page != page }
-            c.recents.update(uri) { it.copy(bookmarks = bookmarks) }
+            val at = page
+            bookmarks = bookmarks.filter { it.page != at }
+            c.recents.update(uri) { it.without { b -> b.page == at } }
             Toast.makeText(context, R.string.bookmark_removed, Toast.LENGTH_SHORT).show()
         } else {
             popup = ReaderPopup.AddBookmark
@@ -395,8 +400,15 @@ fun PagedReader(doc: PagedDoc, file: DocFile, startPage: Int) {
         }
     }
 
+    // The file page was opened to save filled-in fields. Kept without the fields themselves: Android can end DocCtrl behind that page.
+    var savingForm by rememberSaveable { mutableStateOf(false) }
+    fun formGone(out: Uri) {
+        scope.launch(Dispatchers.IO) { discardEmpty(context, out) }
+        Toast.makeText(context, R.string.form_gone, Toast.LENGTH_LONG).show()
+    }
     val formLeave = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { out ->
-        if (out != null && pdf != null) scope.launch {
+        if (out != null && pdf != null && !pdf.formChanged) formGone(out)
+        else if (out != null && pdf != null) scope.launch {
             val ok = withContext(Dispatchers.IO) {
                 runCatching { context.contentResolver.openFileDescriptor(out, "wt")!!.use { fd -> kotlinx.coroutines.runBlocking { pdf.write(fd) } } }.getOrDefault(false)
             }
@@ -670,6 +682,11 @@ fun PagedReader(doc: PagedDoc, file: DocFile, startPage: Int) {
     // Sheets and dialogs.
     val saveCopy = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(Docs.mimeFor(doc.kind, file.name))) { out ->
         if (out == null) return@rememberLauncherForActivityResult
+        // Never a copy without the fields that says "Saved".
+        if (savingForm && pdf?.formChanged != true) {
+            formGone(out)
+            return@rememberLauncherForActivityResult
+        }
         scope.launch {
             val ok = withContext(Dispatchers.IO) {
                 if (pdf?.formChanged == true) runCatching { context.contentResolver.openFileDescriptor(out, "wt")!!.use { fd -> kotlinx.coroutines.runBlocking { pdf.write(fd) } } }.getOrDefault(false)
@@ -697,7 +714,7 @@ fun PagedReader(doc: PagedDoc, file: DocFile, startPage: Int) {
             onPresent = { popup = null; presenting = true },
             onOpenWith = { popup = null; Docs.openWith(context, file.uri, file.mime ?: Docs.mimeFor(doc.kind, file.name)) },
             onShare = { popup = null; Docs.share(context, file.uri, file.mime ?: Docs.mimeFor(doc.kind, file.name), file.name) },
-            onSave = { popup = null; com.vknxworks.docctrl.ui.lock.AppLock.expectReturn(); saveCopy.launch(file.name) },
+            onSave = { popup = null; com.vknxworks.docctrl.ui.lock.AppLock.expectReturn(); savingForm = pdf?.formChanged == true; saveCopy.launch(file.name) },
             onPrint = if (pdf == null) null else ({
                 popup = null
                 Docs.print(context, file.name, count) { dest ->
@@ -718,7 +735,7 @@ fun PagedReader(doc: PagedDoc, file: DocFile, startPage: Int) {
             onTarget = { t -> popup = null; follow(t) },
             onRemoveBookmark = { b ->
                 bookmarks = bookmarks - b
-                c.recents.update(uri) { it.copy(bookmarks = bookmarks) }
+                c.recents.update(uri) { it.without { m -> m == b } }
             },
         )
         ReaderPopup.Pages -> PagesSheet(doc, docKey, filter, page, onDismiss = { popup = null }) { p -> popup = null; jump(p) }
@@ -731,8 +748,9 @@ fun PagedReader(doc: PagedDoc, file: DocFile, startPage: Int) {
             onDismiss = { popup = null },
         ) { name ->
             popup = null
-            bookmarks = (bookmarks + Bookmark(page, name, System.currentTimeMillis())).sortedBy { it.page }
-            c.recents.update(uri) { it.copy(bookmarks = bookmarks) }
+            val mark = Bookmark(page, name, System.currentTimeMillis())
+            bookmarks = (bookmarks + mark).sortedBy { it.page }
+            c.recents.update(uri) { it.plus(mark) }
             Toast.makeText(context, R.string.bookmark_added, Toast.LENGTH_SHORT).show()
         }
         ReaderPopup.Leave -> LeaveDialog(
@@ -1019,5 +1037,12 @@ private fun Present(doc: PagedDoc, docKey: String, start: Int, filter: androidx.
         TextButton(onClick = onStop, modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(8.dp)) {
             Text(stringResource(R.string.stop_presenting), color = Color.White.copy(alpha = 0.5f), style = CtrlType.Status)
         }
+    }
+}
+
+/** Removes the file at [uri] when there's nothing in it: the file page made it and nothing was written. An older file you picked stays. */
+private fun discardEmpty(context: Context, uri: Uri) {
+    runCatching {
+        if (context.contentResolver.openInputStream(uri)?.use { it.read() } == -1) DocumentsContract.deleteDocument(context.contentResolver, uri)
     }
 }

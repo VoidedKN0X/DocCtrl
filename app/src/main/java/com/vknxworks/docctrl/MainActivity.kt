@@ -1,5 +1,6 @@
 package com.vknxworks.docctrl
 
+import com.vknxworks.docctrl.ui.components.SettingsNotice
 import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
@@ -112,7 +113,10 @@ class MainActivity : ComponentActivity() {
             }
             DocCtrlTheme(dark) {
                 // Nothing of the app is shown while the app lock is locked.
-                AppLockGate { AppRoot() }
+                AppLockGate {
+                    AppRoot()
+                    if (AppLock.request == null) SettingsNotice(c.settings.safe)
+                }
             }
         }
     }

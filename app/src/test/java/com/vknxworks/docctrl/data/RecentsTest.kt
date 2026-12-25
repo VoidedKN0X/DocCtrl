@@ -67,6 +67,16 @@ class RecentsTest {
     }
 
     @Test
+    fun aBookmarkAddedOrRemovedLeavesTheOnesTheReaderDoesNotKnowOf() {
+        // The old list joined, and the open document hasn't seen it yet.
+        val joined = Recent("content://a", "A", bookmarks = listOf(Bookmark(2, "old"), Bookmark(7, "old too")))
+        val more = joined.plus(Bookmark(4, "new"))
+        assertEquals(listOf("old", "new", "old too"), more.bookmarks.map { it.title })
+        assertEquals(joined.bookmarks, more.without { it == Bookmark(4, "new") }.bookmarks)
+        assertEquals(listOf(4, 7), more.without { it.page == 2 }.bookmarks.map { it.page })
+    }
+
+    @Test
     fun aListThatGrewByJoiningKeepsItsLength() {
         val now = List(150) { Recent("content://now/$it", opened = 1000L + it) }
         val older = List(150) { Recent("content://old/$it", opened = 1L + it) }

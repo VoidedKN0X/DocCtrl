@@ -196,9 +196,11 @@ private fun RecentsGroup(settings: AppSettings) {
             confirm = stringResource(R.string.clear),
             onDismiss = { confirmClear = false },
             onConfirm = {
-                c.recents.clearAll()
+                val app = context.applicationContext
+                c.recents.clearAll { ok ->
+                    app.mainExecutor.execute { Toast.makeText(app, if (ok) R.string.recents_cleared else R.string.settings_unreadable_failed, Toast.LENGTH_LONG).show() }
+                }
                 confirmClear = false
-                Toast.makeText(context, R.string.recents_cleared, Toast.LENGTH_SHORT).show()
             },
         )
     }

@@ -15,6 +15,9 @@ import kotlinx.serialization.json.Json
 import java.io.File
 import java.security.MessageDigest
 
+/** How long a change that can't be saved is tried again: for a day, as long as the app runs. */
+internal val KEEP_TRYING: List<Long> = listOf(300L, 1_000L, 4_000L, 15_000L, 60_000L) + List(288) { 300_000L }
+
 @Serializable
 data class Bookmark(
     /** Page index (0-based); e-books: the chapter. */
@@ -49,7 +52,13 @@ data class Recent(
     val block: Int = 0,
     val opened: Long = 0,
     val bookmarks: List<Bookmark> = emptyList(),
-)
+) {
+    /** With one bookmark more. Only the change: an open document may not know yet which others there are. */
+    fun plus(mark: Bookmark) = copy(bookmarks = (bookmarks + mark).sortedWith(compareBy({ it.page }, { it.block })))
+
+    /** Without the bookmarks that [which] says; the others stay. */
+    fun without(which: (Bookmark) -> Boolean) = copy(bookmarks = bookmarks.filterNot(which))
+}
 
 /** Pure list operations, tested on the JVM. */
 object RecentList {
@@ -100,8 +109,7 @@ class RecentsRepository(
     private val thumbs = File(cacheDir, "thumbs")
     private val _list = MutableStateFlow<List<Recent>>(emptyList())
     private val kept = file(dir, keys).let { f ->
-        if (retries == null) Kept(f, emptyList(), keys, scope, onChange = { _list.value = it }, goOn = true, onNotSaved = onNotSaved)
-        else Kept(f, emptyList(), keys, scope, onChange = { _list.value = it }, goOn = true, onNotSaved = onNotSaved, retries = retries)
+        Kept(f, emptyList(), keys, scope, onChange = { _list.value = it }, goOn = true, onNotSaved = onNotSaved, retries = retries ?: KEEP_TRYING)
     }
 
     /** Newest first. */
@@ -138,10 +146,10 @@ class RecentsRepository(
     }
 
     /** Forgets every recent document, place, bookmark and page picture, also a list that can't be opened. */
-    fun clearAll() {
+    fun clearAll(done: (Boolean) -> Unit = {}) {
         scope.launch(Dispatchers.IO) {
             thumbs.listFiles()?.forEach { it.delete() }
-            kept.wipe()
+            done(try { kept.wipe(); true } catch (_: java.io.IOException) { false })
         }
     }
 
