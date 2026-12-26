@@ -61,6 +61,7 @@
     <string name="lock_repeat_pin">Enter the same PIN again</string>
     <string name="lock_pin_too_easy">Too easy to guess. Try a less obvious PIN.</string>
     <string name="lock_pin_mismatch">The PINs didn\'t match. Start again.</string>
+    <string name="lock_saving">Saving…</string>
     <string name="lock_save_failed">Couldn\'t save the PIN. Try again.</string>
     <string name="lock_off_failed">The lock couldn\'t be turned off and is still on. Try again.</string>
     <string name="lock_ok">OK</string>
@@ -117,7 +118,7 @@
     <string name="lock_erase_continue">Continue</string>
     <string name="lock_erase_sure_title">Erase it for good?</string>
     <string name="lock_erase_sure_body">This can\'t be undone. Your recent documents, bookmarks, reading places and DocCtrl\'s settings go for good. Your documents themselves stay.</string>
-    <string name="lock_erase_failed">The app lock is still on: something couldn\'t be deleted. Try again, or clear DocCtrl\'s storage in Android\'s settings.</string>
+    <string name="lock_erase_failed">The app lock is still on: not everything could be deleted. Try again.</string>
     <string name="lock_enable_intro">At least %1$d digits, different from your phone\'s PIN. If you forget it, you can reset the app lock and DocCtrl\'s own settings.</string>
     <string name="backup_footer">Only DocCtrl\'s settings go in the file: no PIN, no keys, no recent documents and no bookmarks.</string>
     <string name="backup_save">Save settings to a file</string>
@@ -208,6 +209,14 @@
     <string name="save_copy_menu">Save a copy…</string>
     <string name="discard">Discard</string>
     <string name="saved">Saved</string>
+    <string name="kept_title">The file may be damaged</string>
+    <string name="kept_body">Saving %1$s stopped halfway, so the file you picked may be damaged. DocCtrl still has the whole document. Save it somewhere else before you go on.</string>
+    <string name="kept_failed">That didn\'t work either. DocCtrl still has the document.</string>
+    <string name="kept_elsewhere">Save somewhere else</string>
+    <string name="kept_discard">Discard</string>
+    <string name="kept_sure">Discard the document?</string>
+    <string name="kept_sure_body">DocCtrl\'s copy of %1$s goes for good. The file you picked may be damaged.</string>
+    <string name="kept_erased">The whole copy of a document that DocCtrl still keeps for you goes too.</string>
     <string name="save_failed">Couldn\'t save the file</string>
     <string name="no_other_app">No other app on this phone opens this kind of file.</string>
     <string name="share">Share</string>
@@ -242,6 +251,8 @@
     <string name="no_bookmarks">No bookmarks</string>
     <string name="no_bookmarks_body">Use Bookmark this page in the menu to mark a page and come back to it here.</string>
     <string name="no_bookmarks_book_body">Use Bookmark this place in the menu to come back to it here.</string>
+    <string name="bookmarks_shut">Earlier bookmarks can\'t be shown now</string>
+    <string name="bookmarks_shut_body">The list they are in can\'t be opened, but it is kept. What you add now joins it when it opens again.</string>
     <string name="no_notes">No notes</string>
     <string name="no_notes_body">Comments and highlights other people left in the document show here.</string>
     <string name="note_note">Note</string>
@@ -350,4 +361,5 @@
     <string name="settings_unreadable_sure_body">Your own settings have to be made again. Options such as \"Hide in screenshots\" will be off. The damaged file is kept.</string>
     <string name="settings_unreadable_back">Back</string>
     <string name="settings_unreadable_failed">That didn\'t work.</string>
+    <string name="setting_not_saved">Not saved: your phone\'s storage may be full.</string>
 </resources>

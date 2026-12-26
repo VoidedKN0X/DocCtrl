@@ -1,5 +1,7 @@
 package com.vknxworks.docctrl
 
+import com.vknxworks.docctrl.ui.components.KeptCopyNotice
+import com.vknxworks.docctrl.ui.components.NotSavedNotice
 import com.vknxworks.docctrl.ui.components.SettingsNotice
 import android.content.Intent
 import android.os.Bundle
@@ -116,6 +118,8 @@ class MainActivity : ComponentActivity() {
                 AppLockGate {
                     AppRoot()
                     if (AppLock.request == null) SettingsNotice(c.settings.safe)
+                    NotSavedNotice(c.settings.notSaved)
+                    if (AppLock.request == null) KeptCopyNotice(c.keptCopies)
                 }
             }
         }

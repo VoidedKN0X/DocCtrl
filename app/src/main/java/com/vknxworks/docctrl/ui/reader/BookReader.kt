@@ -353,8 +353,8 @@ fun BookReader(book: Book, file: DocFile, startChapter: Int) {
     val saveCopy = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/epub+zip")) { out ->
         if (out == null) return@rememberLauncherForActivityResult
         scope.launch {
-            val ok = withContext(Dispatchers.IO) { Docs.copyFile(context, file.uri, out) }
-            Toast.makeText(context, if (ok) R.string.saved else R.string.save_failed, Toast.LENGTH_SHORT).show()
+            val result = withContext(Dispatchers.IO) { Docs.copyFile(context, file, out) }
+            Docs.tell(context, result)
         }
     }
     when (val p = popup) {
@@ -387,7 +387,7 @@ fun BookReader(book: Book, file: DocFile, startChapter: Int) {
             }
         }
         BookPopup.Colours -> ColoursSheet(colours, onDismiss = { popup = null }) { k -> popup = null; colours = k; ownColours = k.key }
-        BookPopup.Contents -> BookContents(book, bookmarks, onDismiss = { popup = null }, onGo = { ch, b -> popup = null; go(indexOf(ch, b)) }) { b ->
+        BookPopup.Contents -> BookContents(book, bookmarks, listShut, onDismiss = { popup = null }, onGo = { ch, b -> popup = null; go(indexOf(ch, b)) }) { b ->
             bookmarks = bookmarks - b
             c.recents.update(uri) { it.without { m -> m == b } }
         }
@@ -500,7 +500,7 @@ private fun decodePicture(bytes: ByteArray, maxWidth: Int): Bitmap? = runCatchin
 }.getOrNull()
 
 @Composable
-private fun BookContents(book: Book, bookmarks: List<Bookmark>, onDismiss: () -> Unit, onGo: (Int, Int) -> Unit, onRemove: (Bookmark) -> Unit) {
+private fun BookContents(book: Book, bookmarks: List<Bookmark>, listShut: Boolean, onDismiss: () -> Unit, onGo: (Int, Int) -> Unit, onRemove: (Bookmark) -> Unit) {
     var tab by remember { mutableIntStateOf(0) }
     CtrlBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = Gutter, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -530,11 +530,12 @@ private fun BookContents(book: Book, bookmarks: List<Bookmark>, onDismiss: () ->
                 }
             } else if (bookmarks.isEmpty()) {
                 Column(Modifier.fillMaxWidth().padding(Gutter), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(stringResource(R.string.no_bookmarks), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(R.string.no_bookmarks_book_body), style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted)
+                    Text(stringResource(if (listShut) R.string.bookmarks_shut else R.string.no_bookmarks), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(if (listShut) R.string.bookmarks_shut_body else R.string.no_bookmarks_book_body), style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted)
                 }
             } else {
                 LazyColumn {
+                    if (listShut) item { ShutNote() }
                     items(bookmarks) { b ->
                         GroupRow(
                             b.title, book.chapterTitle(b.page).ifBlank { stringResource(R.string.chapter_n, b.page + 1) },

@@ -36,6 +36,9 @@ class AppContainer(val context: Context) {
         android.os.Handler(android.os.Looper.getMainLooper()).post { android.widget.Toast.makeText(context, R.string.not_saved, android.widget.Toast.LENGTH_LONG).show() }
     }) { settings.settings.value.rememberRecents }
 
+    /** Documents whose save broke off. Not in the cache: Android may empty that when storage is short. */
+    val keptCopies = com.vknxworks.docctrl.data.doc.KeptCopies(java.io.File(context.noBackupFilesDir, "kept"))
+
     /** Every document in the library folders. */
     val library = com.vknxworks.docctrl.data.Library(context)
 
@@ -49,10 +52,8 @@ class AppContainer(val context: Context) {
         withContext(Dispatchers.Default) { vault.setUp(pin) }
     }
 
-    /** Turns the app lock off (after the PIN was confirmed). */
-    fun disableLock() {
-        vault.disable()
-    }
+    /** After the PIN was confirmed. Nothing is sealed with the lock here. Throws, still on, when it can't or the app locked. */
+    fun disableLock() = vault.turnOff()
 
     /**
      * The key behind the PIN can't be used any more and the fingerprint doesn't open the lock either. Unlike "Forgot
@@ -91,6 +92,7 @@ class AppContainer(val context: Context) {
 
     init {
         AppLock.onLocked = { onLocked() }
+        appScope.launch(Dispatchers.IO) { keptCopies.look() }
     }
 }
 

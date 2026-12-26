@@ -3,7 +3,6 @@ package com.vknxworks.docctrl.ui.reader
 import android.content.Context
 import android.graphics.pdf.models.FormWidgetInfo
 import android.net.Uri
-import android.provider.DocumentsContract
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -44,7 +43,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -64,7 +62,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -83,7 +80,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -115,6 +111,8 @@ import com.vknxworks.docctrl.data.doc.PageInfo
 import com.vknxworks.docctrl.data.doc.PageRect
 import com.vknxworks.docctrl.data.doc.PagedDoc
 import com.vknxworks.docctrl.data.doc.PdfDoc
+import com.vknxworks.docctrl.data.doc.ChosenFile
+import com.vknxworks.docctrl.data.doc.SaveResult
 import com.vknxworks.docctrl.data.doc.Target
 import com.vknxworks.docctrl.data.doc.TextPiece
 import com.vknxworks.docctrl.data.settings.Fit
@@ -403,17 +401,15 @@ fun PagedReader(doc: PagedDoc, file: DocFile, startPage: Int) {
     // The file page was opened to save filled-in fields. Kept without the fields themselves: Android can end DocCtrl behind that page.
     var savingForm by rememberSaveable { mutableStateOf(false) }
     fun formGone(out: Uri) {
-        scope.launch(Dispatchers.IO) { discardEmpty(context, out) }
+        scope.launch(Dispatchers.IO) { ChosenFile.deleteIfEmpty(context.contentResolver, out) }
         Toast.makeText(context, R.string.form_gone, Toast.LENGTH_LONG).show()
     }
     val formLeave = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { out ->
         if (out != null && pdf != null && !pdf.formChanged) formGone(out)
         else if (out != null && pdf != null) scope.launch {
-            val ok = withContext(Dispatchers.IO) {
-                runCatching { context.contentResolver.openFileDescriptor(out, "wt")!!.use { fd -> kotlinx.coroutines.runBlocking { pdf.write(fd) } } }.getOrDefault(false)
-            }
-            Toast.makeText(context, if (ok) R.string.saved else R.string.save_failed, Toast.LENGTH_SHORT).show()
-            if (ok && popup == ReaderPopup.Leave) { popup = null; nav.back() }
+            val result = withContext(Dispatchers.IO) { Docs.saveForm(context, pdf, file.name, out) }
+            Docs.tell(context, result)
+            if (result == SaveResult.SAVED && popup == ReaderPopup.Leave) { popup = null; nav.back() }
         }
     }
 
@@ -688,11 +684,11 @@ fun PagedReader(doc: PagedDoc, file: DocFile, startPage: Int) {
             return@rememberLauncherForActivityResult
         }
         scope.launch {
-            val ok = withContext(Dispatchers.IO) {
-                if (pdf?.formChanged == true) runCatching { context.contentResolver.openFileDescriptor(out, "wt")!!.use { fd -> kotlinx.coroutines.runBlocking { pdf.write(fd) } } }.getOrDefault(false)
-                else Docs.copyFile(context, file.uri, out)
+            val result = withContext(Dispatchers.IO) {
+                if (pdf?.formChanged == true) Docs.saveForm(context, pdf, file.name, out)
+                else Docs.copyFile(context, file, out)
             }
-            Toast.makeText(context, if (ok) R.string.saved else R.string.save_failed, Toast.LENGTH_SHORT).show()
+            Docs.tell(context, result)
         }
     }
     when (val pp = popup) {
@@ -731,6 +727,7 @@ fun PagedReader(doc: PagedDoc, file: DocFile, startPage: Int) {
         ReaderPopup.Contents -> ContentsSheet(
             doc = doc,
             bookmarks = bookmarks,
+            listShut = listShut,
             onDismiss = { popup = null },
             onTarget = { t -> popup = null; follow(t) },
             onRemoveBookmark = { b ->
@@ -1037,12 +1034,5 @@ private fun Present(doc: PagedDoc, docKey: String, start: Int, filter: androidx.
         TextButton(onClick = onStop, modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(8.dp)) {
             Text(stringResource(R.string.stop_presenting), color = Color.White.copy(alpha = 0.5f), style = CtrlType.Status)
         }
-    }
-}
-
-/** Removes the file at [uri] when there's nothing in it: the file page made it and nothing was written. An older file you picked stays. */
-private fun discardEmpty(context: Context, uri: Uri) {
-    runCatching {
-        if (context.contentResolver.openInputStream(uri)?.use { it.read() } == -1) DocumentsContract.deleteDocument(context.contentResolver, uri)
     }
 }

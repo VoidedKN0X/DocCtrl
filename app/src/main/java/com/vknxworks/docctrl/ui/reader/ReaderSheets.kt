@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -170,11 +169,22 @@ fun ColoursSheet(current: PageColours, onDismiss: () -> Unit, onPick: (PageColou
     }
 }
 
+/** Above the bookmarks added now: earlier ones can't be shown. */
+@Composable
+internal fun ShutNote() {
+    Text(
+        stringResource(R.string.bookmarks_shut_body), style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted,
+        modifier = Modifier.padding(horizontal = Gutter, vertical = 10.dp),
+    )
+}
+
 /** Contents, bookmarks and notes, in one sheet. */
 @Composable
 fun ContentsSheet(
     doc: PagedDoc,
     bookmarks: List<Bookmark>,
+    /** The saved list can't be opened now: there may be more bookmarks than these. */
+    listShut: Boolean,
     onDismiss: () -> Unit,
     onTarget: (Target) -> Unit,
     onRemoveBookmark: (Bookmark) -> Unit,
@@ -220,8 +230,12 @@ fun ContentsSheet(
                         }
                     }
                 }
-                1 -> if (bookmarks.isEmpty()) Empty(stringResource(R.string.no_bookmarks), stringResource(R.string.no_bookmarks_body))
+                1 -> if (bookmarks.isEmpty()) Empty(
+                    stringResource(if (listShut) R.string.bookmarks_shut else R.string.no_bookmarks),
+                    stringResource(if (listShut) R.string.bookmarks_shut_body else R.string.no_bookmarks_body),
+                )
                 else LazyColumn {
+                    if (listShut) item { ShutNote() }
                     items(bookmarks) { b ->
                         GroupRow(
                             b.title.ifBlank { stringResource(R.string.page_n, pageLabel(doc, b.page)) },

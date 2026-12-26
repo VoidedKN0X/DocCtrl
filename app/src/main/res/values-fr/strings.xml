@@ -52,6 +52,7 @@
     <string name="lock_repeat_pin">Saisissez à nouveau le même code PIN</string>
     <string name="lock_pin_too_easy">Trop facile à deviner. Choisissez un code PIN moins évident.</string>
     <string name="lock_pin_mismatch">Les codes PIN ne correspondent pas. Recommencez.</string>
+    <string name="lock_saving">Enregistrement…</string>
     <string name="lock_save_failed">Impossible d\'enregistrer le code PIN. Réessayez.</string>
     <string name="lock_off_failed">Le verrouillage n\'a pas pu être désactivé et reste actif. Réessayez.</string>
     <string name="lock_ok">OK</string>
@@ -88,7 +89,7 @@
     <string name="lock_erase_continue">Continuer</string>
     <string name="lock_erase_sure_title">Effacer définitivement ?</string>
     <string name="lock_erase_sure_body">C\'est irréversible. Vos documents récents, signets, positions de lecture et les réglages de DocCtrl disparaissent définitivement. Vos documents eux-mêmes restent.</string>
-    <string name="lock_erase_failed">Le verrouillage est toujours actif : un élément n\'a pas pu être supprimé. Réessayez, ou effacez le stockage de DocCtrl dans les paramètres Android.</string>
+    <string name="lock_erase_failed">Verrouillage toujours actif : tout n\'a pas été supprimé. Réessayez.</string>
     <string name="lock_enable_intro">Au moins %1$d chiffres, différent du code PIN de votre téléphone. Si vous l\'oubliez, vous pourrez réinitialiser le verrouillage et les réglages de DocCtrl.</string>
     <string name="backup_footer">Seuls les réglages de DocCtrl vont dans le fichier : ni code PIN, ni clés, ni documents récents, ni signets.</string>
     <string name="backup_save">Enregistrer les réglages dans un fichier</string>
@@ -179,6 +180,14 @@
     <string name="save_copy_menu">Enregistrer une copie…</string>
     <string name="discard">Abandonner</string>
     <string name="saved">Enregistré</string>
+    <string name="kept_title">Le fichier est peut-être abîmé</string>
+    <string name="kept_body">L\'enregistrement de %1$s s\'est arrêté en cours de route : le fichier choisi est peut-être abîmé. DocCtrl a encore le document entier. Enregistrez-le ailleurs avant de continuer.</string>
+    <string name="kept_failed">Cela n\'a pas marché non plus. DocCtrl a toujours le document.</string>
+    <string name="kept_elsewhere">Enregistrer ailleurs</string>
+    <string name="kept_discard">Supprimer</string>
+    <string name="kept_sure">Supprimer le document ?</string>
+    <string name="kept_sure_body">La copie de %1$s dans DocCtrl sera supprimée pour de bon. Le fichier choisi est peut-être abîmé.</string>
+    <string name="kept_erased">La copie entière d\'un document que DocCtrl garde encore pour vous sera aussi supprimée.</string>
     <string name="save_failed">Impossible d\'enregistrer le fichier</string>
     <string name="no_other_app">Aucune autre app de ce téléphone n\'ouvre ce type de fichier.</string>
     <string name="share">Partager</string>
@@ -213,6 +222,8 @@
     <string name="no_bookmarks">Aucun signet</string>
     <string name="no_bookmarks_body">Utilisez Marquer cette page dans le menu pour marquer une page et la retrouver ici.</string>
     <string name="no_bookmarks_book_body">Utilisez Marquer cet endroit dans le menu pour y revenir d\'ici.</string>
+    <string name="bookmarks_shut">Les anciens signets ne peuvent pas être affichés pour l\'instant</string>
+    <string name="bookmarks_shut_body">La liste où ils se trouvent ne s\'ouvre pas, mais elle est conservée. Ce que vous ajoutez maintenant la rejoindra quand elle s\'ouvrira.</string>
     <string name="no_notes">Aucune note</string>
     <string name="no_notes_body">Les commentaires et surlignages laissés dans le document s\'affichent ici.</string>
     <string name="note_note">Note</string>
@@ -321,4 +332,5 @@
     <string name="settings_unreadable_sure_body">Vous devrez refaire vos propres réglages. Les options comme « Masquer dans les captures d\'écran » seront désactivées. Le fichier endommagé est conservé.</string>
     <string name="settings_unreadable_back">Retour</string>
     <string name="settings_unreadable_failed">Cela n\'a pas fonctionné.</string>
+    <string name="setting_not_saved">Non enregistré : la mémoire est peut-être pleine.</string>
 </resources>

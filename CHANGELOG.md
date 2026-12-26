@@ -4,6 +4,17 @@ What changed in each DocCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.9 (2026-12-26)
+
+Not checked on a phone yet.
+
+### Fixed
+- **"Save a copy" over the open document itself no longer destroys it.** When you picked the same file again, DocCtrl emptied it before it had read it. Now the copy is complete before the file you picked is touched, and an unchanged document saved over itself is left as it is. A filled-in form saved over itself no longer changes the file DocCtrl is still reading from. When saving breaks off halfway, DocCtrl keeps the whole document, says so, also after a restart, and lets you save it somewhere else. Seen with 0.1.8 on a Samsung Galaxy S9: a PDF and an e-book saved over themselves were empty afterwards.
+- An open document no longer says "No bookmarks" while your list can't be opened. It says that earlier bookmarks can't be shown now, and that they are kept.
+- **Turning on fingerprint unlock asks for your app PIN first.** Before, somebody who got hold of the unlocked phone and could add a fingerprint to it could keep a way into DocCtrl.
+- A setting that can't be saved, for example on a full phone, says so. The switch only jumped back.
+- **The PIN page fits a phone on its side**, with the digits next to the dots. The keys no longer lose their background after a wrong PIN, and a long message that goes away doesn't move them. While a PIN is being saved the page says so, and Cancel and Back wait for it.
+
 ## v0.1.8 (2026-12-25)
 
 Checked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones and made-up documents, without internet and without a crash. **Done with taps:** the PIN after the update from 0.1.7 with the app lock on, where the recent document and its bookmark stayed; turning the lock off and on again; "Try again" and "Start over" after damaged settings, which 0.1.7 silently replaced by the standard ones and this version says and keeps; "Forgot PIN?" to the end; and in a PDF, adding two bookmarks and removing one, still right after a restart. **Damaged or blocked with test commands:** the settings; the lock file, where the PIN still worked; and the key of the recent list, busy and lost, where "Recent" said that the list can't be opened, no longer said "Nothing read yet", and the old documents came back beside a new one when the key worked again. **Only in automatic tests:** a full storage, a lock that can't be turned off or reset because nothing can be saved, both lock files damaged, and a bookmark that changes just when the list opens again. **Only read in the code:** the copy of a filled-in form after Android closed DocCtrl, and the export of settings. **Not tried:** opening documents from other apps, a phone that really lost its keys, and a real fingerprint.

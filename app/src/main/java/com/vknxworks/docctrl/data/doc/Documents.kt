@@ -24,6 +24,7 @@ import android.os.ext.SdkExtensions
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.withContext
 import java.io.Closeable
+import java.io.File
 import java.io.FileInputStream
 import java.io.IOException
 import java.util.concurrent.Executors
@@ -65,13 +66,26 @@ abstract class PagedDoc : Closeable {
 }
 
 class PdfDoc private constructor(
-    private val pfd: ParcelFileDescriptor,
-    private val renderer: PdfRenderer,
+    @Volatile private var source: Source,
     private val sizes: List<Pair<Float, Float>>,
-    val meta: PdfMeta?,
-    private val metaPfd: ParcelFileDescriptor?,
-    val protected: Boolean,
+    private val password: String?,
 ) : PagedDoc() {
+    /** The file as it's read: pages, and its structure (outline, labels, properties) with a descriptor of its own for other threads. */
+    private class Source(val pfd: ParcelFileDescriptor, val renderer: PdfRenderer, val meta: PdfMeta?, val metaPfd: ParcelFileDescriptor?) {
+        fun close() {
+            runCatching { renderer.close() }
+            runCatching { pfd.close() }
+            runCatching { metaPfd?.close() }
+        }
+    }
+
+    private val renderer get() = source.renderer
+    val meta: PdfMeta? get() = source.meta
+    val protected: Boolean get() = password != null
+
+    /** Descriptors of files read before ([goOnFrom]); another thread may still be reading one. */
+    private val earlier = mutableListOf<ParcelFileDescriptor>()
+
     override val kind = Kind.PDF
     override val pageCount get() = sizes.size
     override fun pageSize(i: Int) = sizes.getOrElse(i) { 612f to 792f }
@@ -173,13 +187,36 @@ class PdfDoc private constructor(
         runCatching { renderer.write(out, false) }.isSuccess
     }
 
+    /**
+     * Writes the document with the filled-in form to [file] and reads from that one from now on. pdfium reads a page only when
+     * it's needed, so the file it has open must not change under it, and the one you save to can be that same file. False,
+     * and nothing changed here, when it can't be written or what was written can't be opened. [file] may be renamed or
+     * deleted afterwards.
+     */
+    suspend fun writeAndGoOn(file: File): Boolean = withContext(dispatcher) {
+        if (closed || !hasExt) return@withContext false
+        val next = runCatching {
+            ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_WRITE or ParcelFileDescriptor.MODE_CREATE).use { renderer.write(it, false) }
+            open({ ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY) }, password)
+        }.getOrNull() ?: return@withContext false
+        if (next.renderer.pageCount != pageCount) {
+            next.close()
+            return@withContext false
+        }
+        val old = source
+        source = next
+        runCatching { old.renderer.close() }
+        runCatching { old.pfd.close() }
+        old.metaPfd?.let { earlier += it }
+        true
+    }
+
     override fun close() {
         if (closed) return
         thread.execute {
             closed = true
-            runCatching { renderer.close() }
-            runCatching { pfd.close() }
-            runCatching { metaPfd?.close() }
+            source.close()
+            earlier.forEach { runCatching { it.close() } }
         }
         thread.shutdown()
     }
@@ -208,19 +245,29 @@ class PdfDoc private constructor(
 
         /** Opens a PDF; throws [PdfPasswordException] when it needs a (different) password. */
         fun open(context: Context, uri: Uri, password: String?): PdfDoc {
-            val pfd = context.contentResolver.openFileDescriptor(uri, "r") ?: throw IOException("can't open")
+            val s = open({ context.contentResolver.openFileDescriptor(uri, "r") ?: throw IOException("can't open") }, password)
+            try {
+                val sizes = (0 until s.renderer.pageCount).map { i -> s.renderer.openPage(i).use { it.width.toFloat() to it.height.toFloat() } }
+                return PdfDoc(s, sizes, password)
+            } catch (e: Throwable) {
+                s.close()
+                throw e
+            }
+        }
+
+        private fun open(descriptor: () -> ParcelFileDescriptor, password: String?): Source {
+            val pfd = descriptor()
             try {
                 val renderer = try {
                     if (password != null && hasExt) PdfRenderer(pfd, LoadParams.Builder().setPassword(password).build()) else PdfRenderer(pfd)
                 } catch (e: SecurityException) {
                     throw PdfPasswordException()
                 }
-                val sizes = (0 until renderer.pageCount).map { i -> renderer.openPage(i).use { it.width.toFloat() to it.height.toFloat() } }
                 // A second descriptor for reading the file's structure (outline, labels, properties) on other threads.
-                val p2 = runCatching { context.contentResolver.openFileDescriptor(uri, "r") }.getOrNull()
+                val p2 = runCatching(descriptor).getOrNull()
                 val meta = p2?.let { runCatching { PdfMeta(PdfFile(ChannelSource(FileInputStream(it.fileDescriptor).channel), password)) }.getOrNull() }
                 if (meta == null) runCatching { p2?.close() }
-                return PdfDoc(pfd, renderer, sizes, meta, if (meta != null) p2 else null, protected = password != null)
+                return Source(pfd, renderer, meta, if (meta != null) p2 else null)
             } catch (e: Throwable) {
                 runCatching { pfd.close() }
                 throw e

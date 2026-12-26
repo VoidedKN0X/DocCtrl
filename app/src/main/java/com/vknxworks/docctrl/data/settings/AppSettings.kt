@@ -13,6 +13,9 @@ import com.vknxworks.docctrl.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -142,8 +145,13 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         hideRecents = this[K.hideRecents] ?: false,
     )
 
+    private val _notSaved = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+
+    /** A change that couldn't be saved although the settings can be read: the app says so ([com.vknxworks.docctrl.ui.components.NotSavedNotice]). */
+    val notSaved: SharedFlow<Unit> = _notSaved
+
     /** Saves a change. False when that isn't possible: then nothing changed. */
-    suspend fun update(transform: (AppSettings) -> AppSettings): Boolean {
+    suspend fun update(quiet: Boolean = false, transform: (AppSettings) -> AppSettings): Boolean {
         try {
             safe.edit { p ->
                 val s = transform(p.toSettings())
@@ -162,6 +170,7 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
             }
             return true
         } catch (_: IOException) {
+            if (!quiet && !safe.unreadable.value) _notSaved.tryEmit(Unit)
             // The settings stay as they were.
             return false
         }

@@ -52,6 +52,7 @@
     <string name="lock_repeat_pin">Dieselbe PIN noch einmal eingeben</string>
     <string name="lock_pin_too_easy">Zu leicht zu erraten. Wähle eine weniger offensichtliche PIN.</string>
     <string name="lock_pin_mismatch">Die PINs stimmen nicht überein. Fang noch einmal an.</string>
+    <string name="lock_saving">Wird gespeichert…</string>
     <string name="lock_save_failed">PIN konnte nicht gespeichert werden. Versuche es erneut.</string>
     <string name="lock_off_failed">Die Sperre konnte nicht ausgeschaltet werden und ist noch an. Versuche es noch einmal.</string>
     <string name="lock_ok">OK</string>
@@ -88,7 +89,7 @@
     <string name="lock_erase_continue">Weiter</string>
     <string name="lock_erase_sure_title">Endgültig löschen?</string>
     <string name="lock_erase_sure_body">Das lässt sich nicht rückgängig machen. Deine zuletzt geöffneten Dokumente, Lesezeichen, Lesestellen und die Einstellungen von DocCtrl sind endgültig weg. Deine Dokumente selbst bleiben.</string>
-    <string name="lock_erase_failed">Die App-Sperre ist noch an: Etwas konnte nicht gelöscht werden. Versuche es erneut oder lösche den Speicher von DocCtrl in den Android-Einstellungen.</string>
+    <string name="lock_erase_failed">Die Sperre ist noch an: Nicht alles ist gelöscht. Versuche es erneut.</string>
     <string name="lock_enable_intro">Mindestens %1$d Ziffern, anders als die PIN deines Telefons. Wenn du sie vergisst, kannst du die App-Sperre und die Einstellungen von DocCtrl zurücksetzen.</string>
     <string name="backup_footer">Nur die Einstellungen von DocCtrl kommen in die Datei: keine PIN, keine Schlüssel, keine zuletzt geöffneten Dokumente und keine Lesezeichen.</string>
     <string name="backup_save">Einstellungen in einer Datei speichern</string>
@@ -179,6 +180,14 @@
     <string name="save_copy_menu">Kopie speichern …</string>
     <string name="discard">Verwerfen</string>
     <string name="saved">Gespeichert</string>
+    <string name="kept_title">Die Datei ist vielleicht beschädigt</string>
+    <string name="kept_body">Das Speichern von %1$s brach mittendrin ab, deshalb ist die gewählte Datei vielleicht beschädigt. DocCtrl hat noch das ganze Dokument. Speichere es woanders, bevor du weitermachst.</string>
+    <string name="kept_failed">Das hat auch nicht geklappt. DocCtrl hat das Dokument noch.</string>
+    <string name="kept_elsewhere">Woanders speichern</string>
+    <string name="kept_discard">Verwerfen</string>
+    <string name="kept_sure">Dokument verwerfen?</string>
+    <string name="kept_sure_body">Die Kopie von %1$s in DocCtrl wird endgültig gelöscht. Die gewählte Datei ist vielleicht beschädigt.</string>
+    <string name="kept_erased">Auch die ganze Kopie eines Dokuments, die DocCtrl noch für dich aufbewahrt, wird gelöscht.</string>
     <string name="save_failed">Die Datei konnte nicht gespeichert werden</string>
     <string name="no_other_app">Keine andere App auf diesem Telefon öffnet diese Art von Datei.</string>
     <string name="share">Teilen</string>
@@ -213,6 +222,8 @@
     <string name="no_bookmarks">Keine Lesezeichen</string>
     <string name="no_bookmarks_body">Nimm „Lesezeichen für diese Seite“ im Menü, um eine Seite zu markieren und hier wiederzufinden.</string>
     <string name="no_bookmarks_book_body">Nimm „Lesezeichen für diese Stelle“ im Menü, um von hier dorthin zurückzukehren.</string>
+    <string name="bookmarks_shut">Frühere Lesezeichen lassen sich gerade nicht zeigen</string>
+    <string name="bookmarks_shut_body">Die Liste, in der sie stehen, lässt sich nicht öffnen, bleibt aber erhalten. Was du jetzt hinzufügst, kommt dazu, sobald sie sich wieder öffnet.</string>
     <string name="no_notes">Keine Notizen</string>
     <string name="no_notes_body">Kommentare und Markierungen, die andere im Dokument hinterlassen haben, erscheinen hier.</string>
     <string name="note_note">Notiz</string>
@@ -321,4 +332,5 @@
     <string name="settings_unreadable_sure_body">Deine eigenen Einstellungen musst du neu vornehmen. Optionen wie „In Screenshots verbergen“ sind dann aus. Die beschädigte Datei wird aufbewahrt.</string>
     <string name="settings_unreadable_back">Zurück</string>
     <string name="settings_unreadable_failed">Das hat nicht geklappt.</string>
+    <string name="setting_not_saved">Nicht gespeichert: Der Speicher ist vielleicht voll.</string>
 </resources>

@@ -115,8 +115,8 @@ fun BackupGroup() {
                     val app = context.applicationContext
                     // In the app's scope, so leaving Settings straight away doesn't stop the import halfway.
                     c.appScope.launch {
-                        if (!c.settings.update { SettingsBackups.apply(b, it) }) {
-                            withContext(Dispatchers.Main) { Toast.makeText(app, R.string.settings_unreadable_failed, Toast.LENGTH_LONG).show() }
+                        if (!c.settings.update(quiet = true) { SettingsBackups.apply(b, it) }) {
+                            withContext(Dispatchers.Main) { Toast.makeText(app, if (c.settings.safe.unreadable.value) R.string.settings_unreadable_failed else R.string.setting_not_saved, Toast.LENGTH_LONG).show() }
                             return@launch
                         }
                         withContext(Dispatchers.Main) {

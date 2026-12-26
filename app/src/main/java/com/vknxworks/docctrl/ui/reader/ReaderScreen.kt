@@ -133,7 +133,7 @@ fun ReaderScreen(route: ReaderRoute) {
     }
 }
 
-/** Asks for a PDF's password. It's used to open the document and never kept. */
+/** Asks for a PDF's password. It stays in memory while the document is open, never in a file. */
 @Composable
 private fun PasswordView(name: String, wrong: Boolean, onOpen: (String) -> Unit) {
     var text by remember { mutableStateOf("") }

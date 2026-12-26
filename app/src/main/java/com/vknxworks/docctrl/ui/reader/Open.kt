@@ -16,10 +16,18 @@ import android.print.PrintManager
 import android.provider.OpenableColumns
 import android.widget.Toast
 import com.vknxworks.docctrl.R
+import com.vknxworks.docctrl.container
+import com.vknxworks.docctrl.data.doc.ChosenFile
+import com.vknxworks.docctrl.data.doc.KeptCopies
+import com.vknxworks.docctrl.data.doc.PdfDoc
 import com.vknxworks.docctrl.data.doc.Kind
 import com.vknxworks.docctrl.data.doc.Kinds
+import com.vknxworks.docctrl.data.doc.SaveResult
+import com.vknxworks.docctrl.data.doc.SavePlace
 import com.vknxworks.docctrl.ui.lock.AppLock
+import java.io.File
 import java.io.FileOutputStream
+import java.io.OutputStream
 
 /** What a document is, as far as the app that holds it says. */
 data class DocFile(val uri: Uri, val name: String, val size: Long, val mime: String?, val kind: Kind?)
@@ -102,10 +110,39 @@ object Docs {
         cm.setPrimaryClip(ClipData.newPlainText(label, text).apply { description.extras = android.os.PersistableBundle().apply { putBoolean(android.content.ClipDescription.EXTRA_IS_SENSITIVE, true) } })
     }
 
-    /** Copies the document as it is to [to] (Save a copy). */
-    fun copyFile(context: Context, from: Uri, to: Uri): Boolean = runCatching {
-        context.contentResolver.openInputStream(from)!!.use { i -> context.contentResolver.openOutputStream(to, "wt")!!.use { o -> i.copyTo(o, 1 shl 16) } }
-    }.isSuccess
+    /** Copies the document as it is to [to] (Save a copy). Picked itself, it stays as it is. */
+    fun copyFile(context: Context, file: DocFile, to: Uri): SaveResult {
+        if (to == file.uri) return if (runCatching { context.contentResolver.openInputStream(to)!!.close() }.isSuccess) SaveResult.SAVED else SaveResult.FAILED
+        return save(context, file.name, to) { part ->
+            context.contentResolver.openInputStream(file.uri)!!.use { i -> part.outputStream().use { o -> i.copyTo(o, 1 shl 16) } }
+            true
+        }
+    }
+
+    /** The PDF with its filled-in fields. */
+    fun saveForm(context: Context, pdf: PdfDoc, name: String, to: Uri): SaveResult = save(context, name, to) { part ->
+        kotlinx.coroutines.runBlocking { pdf.writeAndGoOn(part) }
+    }
+
+    private fun save(context: Context, name: String, to: Uri, write: (File) -> Boolean): SaveResult {
+        val result = context.container.keptCopies.save(name, PickedFile(context, to), write)
+        // The file page had just made it.
+        if (result == SaveResult.FAILED) ChosenFile.deleteIfEmpty(context.contentResolver, to)
+        return result
+    }
+
+    /** Says how a save ended; [SaveResult.KEPT] has a dialog of its own ([com.vknxworks.docctrl.ui.components.KeptCopyNotice]). */
+    fun tell(context: Context, result: SaveResult) {
+        if (result != SaveResult.KEPT) Toast.makeText(context, if (result == SaveResult.SAVED) R.string.saved else R.string.save_failed, Toast.LENGTH_SHORT).show()
+    }
+
+    /** A file from Android's file page. */
+    class PickedFile(context: Context, private val uri: Uri) : SavePlace {
+        private val cr = context.contentResolver
+        override fun holds(part: File) = cr.openInputStream(uri)!!.use { KeptCopies.same(part, it) }
+        override fun open(): OutputStream = cr.openOutputStream(uri, "wt")!!
+        override fun length() = cr.openFileDescriptor(uri, "r")!!.use { it.statSize }
+    }
 
     /**
      * Prints a PDF through Android's print service (a printer app or Save as PDF). [write] puts the document
