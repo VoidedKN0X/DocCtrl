@@ -9,7 +9,8 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 Not checked on a phone yet.
 
 ### Fixed
-- **"Save a copy" over the open document itself no longer destroys it.** When you picked the same file again, DocCtrl emptied it before it had read it. Now the copy is complete before the file you picked is touched, and an unchanged document saved over itself is left as it is. A filled-in form saved over itself no longer changes the file DocCtrl is still reading from. When saving breaks off halfway, DocCtrl keeps the whole document, says so, also after a restart, and lets you save it somewhere else. Seen with 0.1.8 on a Samsung Galaxy S9: a PDF and an e-book saved over themselves were empty afterwards.
+- **"Save a copy" over the open document itself no longer destroys it.** When you picked the same file again, DocCtrl emptied it before it had read it. Now the copy is complete before the file you picked is touched, and an unchanged document saved over itself is left as it is. A filled-in form saved over itself no longer changes the file DocCtrl is still reading from. When saving breaks off halfway, DocCtrl keeps the whole document, says so, also after a restart, and lets you save it somewhere else. 0.1.8 empties a document that is saved over itself: on two phones a PDF and an e-book were empty afterwards.
+- A copy of a comic can replace an existing one. Android's file page showed comics greyed out, and a second copy got a name that didn't end in ".cbz".
 - An open document no longer says "No bookmarks" while your list can't be opened. It says that earlier bookmarks can't be shown now, and that they are kept.
 - **Turning on fingerprint unlock asks for your app PIN first.** Before, somebody who got hold of the unlocked phone and could add a fingerprint to it could keep a way into DocCtrl.
 - A setting that can't be saved, for example on a full phone, says so. The switch only jumped back.

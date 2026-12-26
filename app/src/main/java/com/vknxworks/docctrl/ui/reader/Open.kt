@@ -14,6 +14,7 @@ import android.print.PrintDocumentAdapter
 import android.print.PrintDocumentInfo
 import android.print.PrintManager
 import android.provider.OpenableColumns
+import android.webkit.MimeTypeMap
 import android.widget.Toast
 import com.vknxworks.docctrl.R
 import com.vknxworks.docctrl.container
@@ -60,7 +61,12 @@ object Docs {
     fun mimeFor(kind: Kind, name: String): String = when (kind) {
         Kind.PDF -> "application/pdf"
         Kind.EPUB -> "application/epub+zip"
-        Kind.COMIC -> if (Kinds.ext(name) == "cbt") "application/x-cbt" else "application/vnd.comicbook+zip"
+        // As this phone calls it: its file page greys out a file that it knows under another name.
+        Kind.COMIC -> when (val ext = Kinds.ext(name)) {
+            "cbz" -> MimeTypeMap.getSingleton()?.getMimeTypeFromExtension(ext) ?: "application/vnd.comicbook+zip"
+            "cbt" -> MimeTypeMap.getSingleton()?.getMimeTypeFromExtension(ext) ?: "application/x-cbt"
+            else -> "application/vnd.comicbook+zip"
+        }
         Kind.IMAGE -> when (Kinds.ext(name)) {
             "png" -> "image/png"
             "gif" -> "image/gif"
