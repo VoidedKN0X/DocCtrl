@@ -4,6 +4,13 @@ What changed in each DocCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.10 (2026-12-27)
+
+Not checked on a phone yet.
+
+### Fixed
+- A settings backup that can't be written no longer leaves an empty or half file behind.
+
 ## v0.1.9 (2026-12-26)
 
 Checked before this release was published, with test builds shrunk like the released ones and made-up documents, without a crash of DocCtrl. **On a Samsung Galaxy S9, with Android's own file page and its "Overwrite?" answered with OK:** a PDF, an e-book and a comic saved over themselves unchanged stayed the same to the last byte, also a PDF opened from another app; a form of 90 pages, filled in and saved over itself, then filled in on another page and saved again, had both texts and every page right, also after opening it again; a form with a password, filled in and saved over itself, kept its text and still asks for the password; "Cancel" left the original as it was; and saving over another file replaced only that one. With a made-up storage app that breaks off halfway, DocCtrl kept the whole document, asked again after a restart, and saved it somewhere else; a file that refuses to be written stayed as it was. The PIN after the update from 0.1.8, turning the lock off and on again, and Settings, light and dark and with large text. **On a phone with ColorOS, with a made-up file page:** a PDF and an e-book saved over themselves, the PIN after the update, and the PIN page on its side. **Not tried on a phone:** a full phone, a real cloud storage app, a real fingerprint, a setting that can't be saved, and bookmarks that can't be opened.

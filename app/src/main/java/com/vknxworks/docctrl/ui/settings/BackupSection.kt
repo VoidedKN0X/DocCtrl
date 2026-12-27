@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import com.vknxworks.docctrl.BuildConfig
 import com.vknxworks.docctrl.R
 import com.vknxworks.docctrl.container
+import com.vknxworks.docctrl.data.doc.ChosenFile
 import com.vknxworks.docctrl.data.settings.BackupFormatException
 import com.vknxworks.docctrl.data.settings.SettingsBackup
 import com.vknxworks.docctrl.data.settings.SettingsBackups
@@ -57,14 +58,13 @@ fun BackupGroup() {
         // In the app's scope, so leaving Settings right after picking the file doesn't cut the file short.
         c.appScope.launch {
             val own = c.settings.known() ?: run {
+                withContext(Dispatchers.IO) { ChosenFile.deleteIfEmpty(app.contentResolver, uri) }
                 withContext(Dispatchers.Main) { Toast.makeText(app, R.string.settings_file_unreadable, Toast.LENGTH_LONG).show() }
                 return@launch
             }
             val text = SettingsBackups.export(SettingsBackups.from(own, PulseAccent.enabled, PulseAccent.reduceTransparency, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString()))
             val ok = runCatching {
-                withContext(Dispatchers.IO) {
-                    app.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } ?: error("no stream")
-                }
+                withContext(Dispatchers.IO) { ChosenFile.write(app.contentResolver, uri) { it.write(text.toByteArray(Charsets.UTF_8)) } }
             }.isSuccess
             withContext(Dispatchers.Main) {
                 Toast.makeText(app, if (ok) R.string.backup_saved else R.string.backup_save_failed, Toast.LENGTH_LONG).show()
