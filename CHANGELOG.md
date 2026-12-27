@@ -6,7 +6,7 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ## v0.1.10 (2026-12-27)
 
-Not checked on a phone yet.
+Checked before this release was published, on a Samsung Galaxy S9, with a test copy shrunk like the released one and without a crash of DocCtrl: updating from 0.1.9 with a PIN, which still opened it. The settings file, saved to a made-up storage app: written whole, and the same when Android ended DocCtrl behind its file page and the PIN was asked in between. When that app refused to be written, DocCtrl said so, left no file behind, and an older file picked there stayed as it was. **Not tried:** a file that breaks off halfway, a real fingerprint, and a phone that is really full.
 
 ### Fixed
 - A settings backup that can't be written no longer leaves an empty or half file behind.
