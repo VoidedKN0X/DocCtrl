@@ -4,6 +4,13 @@ What changed in each DocCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.12 (2026-12-29)
+
+Checked before this release was published, on a Samsung Galaxy S9, with test copies shrunk like the released one that can't use the network, and without a crash of DocCtrl: the icon in the list of apps and on the home page, by day and by night, and in Android's themed icons; a PDF and an EPUB opened from Android's file page; updated from 0.1.11 with the app lock on, the PIN was kept, and the lock was turned off and on again, each with a restart. **Not tried:** a real finger, and other home screens than the one of the test phone.
+
+### Fixed
+- The app's icon stands whole and in the middle of the round shape that Android cuts out. The corners of the page were cut off there.
+
 ## v0.1.11 (2026-12-29)
 
 Checked before this release was published, with test copies shrunk like the released one that can't use the network, and without a crash of DocCtrl. On a Samsung Galaxy S9: updated from 0.1.10 with the app lock on, the PIN was kept; the lock was turned off and on again, each with a restart. On an Android emulator: a comic as .cbt chosen on Android's file page opened (0.1.10 showed it greyed out), as did a PDF and an EPUB; a file of an unknown type gave a plain message; in German at the largest text, the question before restoring settings could be read to its end; in large text, a form's list of 20 choices scrolled to its last one, and a long note scrolled; "Forgot PIN?" in four languages, in normal and the largest text, upright and on its side, showed its last word and whole buttons; the page behind a list followed a change between light and dark. **Not tried:** a real finger, a phone with full storage, and on the Galaxy S9 everything named here for the emulator only.
