@@ -40,7 +40,8 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks. It's the Android versi
 - **Settings backup:** save and restore DocCtrl's settings as a file, in the same format as DocCtrl for Linux (never the PIN, keys, recents, bookmarks or folders; privacy settings only get stricter)
 - **App lock** with its own PIN and optional fingerprint unlock, and **Hide in screenshots** / **Hide in recent apps** (both off until you turn them on)
 - **English, Dutch, French and German**, following your phone's language
-- **Ctrl look**, shared by every Ctrl app: dark and light, following your phone's dark theme setting, one accent colour per app (DocCtrl's is slate, or your wallpaper's), your phone's own fonts; landscape, tablet and foldable layouts
+- **Ctrl Tonal look**, shared by every Ctrl app: dark and light, following your phone's dark theme setting, one accent colour per app (DocCtrl's is slate, or your wallpaper's), your phone's own fonts; landscape, tablet and foldable layouts
+- **Short vibrations** when you switch tabs, flip a switch or type your PIN; a firmer one after a wrong PIN. They are Android's own touch feedback, which has its setting in Android
 
 ## Requirements
 
@@ -165,8 +166,6 @@ Or open the folder in Android Studio and press **Run** with your phone connected
 ## Support the project
 
 DocCtrl is free and open source. If it's useful to you, you can support development on [GitHub Sponsors](https://github.com/sponsors/VoidedKN0X). In the app, tap your profile picture: **About** at the bottom of the You page has **Support DocCtrl** and **Report a bug**, which opens the [issue tracker](https://github.com/VoidedKN0X/DocCtrl/issues). Please report bugs and ideas with the [bug report and feature request forms](https://github.com/VoidedKN0X/DocCtrl/issues/new/choose). Starring the repo helps too.
-
-Found a security problem? Please don't open a public issue; see [SECURITY.md](SECURITY.md).
 
 ## The Ctrl series
 
