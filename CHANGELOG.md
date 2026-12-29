@@ -4,6 +4,14 @@ What changed in each DocCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.11 (2026-12-29)
+
+Checked before this release was published, with test copies shrunk like the released one that can't use the network, and without a crash of DocCtrl. On a Samsung Galaxy S9: updated from 0.1.10 with the app lock on, the PIN was kept; the lock was turned off and on again, each with a restart. On an Android emulator: a comic as .cbt chosen on Android's file page opened (0.1.10 showed it greyed out), as did a PDF and an EPUB; a file of an unknown type gave a plain message; in German at the largest text, the question before restoring settings could be read to its end; in large text, a form's list of 20 choices scrolled to its last one, and a long note scrolled; "Forgot PIN?" in four languages, in normal and the largest text, upright and on its side, showed its last word and whole buttons; the page behind a list followed a change between light and dark. **Not tried:** a real finger, a phone with full storage, and on the Galaxy S9 everything named here for the emulator only.
+
+### Fixed
+- Comics as .cbt can be chosen on Android's file page. They were greyed out there. For this, files of an unknown type can be chosen as well; DocCtrl says so when it can't open one.
+- With the phone on its side, or with large text, a question uses more of the screen and scrolls as a whole, so that a long one can be read to its end. Buttons that don't fit beside each other stand under each other.
+
 ## v0.1.10 (2026-12-27)
 
 Checked before this release was published, on a Samsung Galaxy S9, with a test copy shrunk like the released one and without a crash of DocCtrl: updating from 0.1.9 with a PIN, which still opened it. The settings file, saved to a made-up storage app: written whole, and the same when Android ended DocCtrl behind its file page and the PIN was asked in between. When that app refused to be written, DocCtrl said so, left no file behind, and an older file picked there stayed as it was. **Not tried:** a file that breaks off halfway, a real fingerprint, and a phone that is really full.
