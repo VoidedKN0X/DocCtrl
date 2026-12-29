@@ -49,6 +49,8 @@ object Kinds {
         "application/vnd.comicbook-tar",
         "application/zip",
         "application/x-tar",
+        // Android has no type of its own for .cbt and gives it this one: without it the file is grey there. Anything else is named after it was picked.
+        "application/octet-stream",
         "image/*",
     )
 
