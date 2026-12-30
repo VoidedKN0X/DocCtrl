@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -504,7 +505,7 @@ private fun decodePicture(bytes: ByteArray, maxWidth: Int): Bitmap? = runCatchin
 private fun BookContents(book: Book, bookmarks: List<Bookmark>, listShut: Boolean, onDismiss: () -> Unit, onGo: (Int, Int) -> Unit, onRemove: (Bookmark) -> Unit) {
     var tab by remember { mutableIntStateOf(0) }
     CtrlBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = Gutter, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(Modifier.fillMaxWidth().padding(horizontal = Gutter, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(R.string.chapters, R.string.bookmarks).forEachIndexed { i, label ->
                 val on = tab == i
                 Text(

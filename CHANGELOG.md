@@ -12,6 +12,7 @@ CHECKED
 
 ### Fixed
 - **With large text or the phone on its side, menus and lists at the bottom of the screen scroll to their last row.**
+- With large text, the tabs above a document's contents, bookmarks and notes wrap to the next line. Before, the last one had little or no room.
 - With large text, titles, names, settings and buttons get more lines instead of ending in dots.
 
 ## v0.1.12 (2026-12-29)
