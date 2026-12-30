@@ -1,5 +1,6 @@
 package com.vknxworks.docctrl.ui.reader
 
+import com.vknxworks.docctrl.ui.components.textLines
 import android.graphics.Bitmap
 import android.graphics.pdf.models.FormWidgetInfo
 import android.text.format.Formatter
@@ -161,11 +162,13 @@ fun ReaderMenu(
 @Composable
 fun ColoursSheet(current: PageColours, onDismiss: () -> Unit, onPick: (PageColours) -> Unit) {
     CtrlBottomSheet(onDismissRequest = onDismiss) {
-        SectionLabel(stringResource(R.string.page_colours), Modifier.padding(start = Gutter, bottom = 8.dp))
-        PageColours.entries.forEach { k ->
-            GroupRow(stringResource(k.label), onClick = { onPick(k) }, trailing = if (k == current) ({ Icon(Icons.Outlined.Check, null, tint = CtrlColors.Accent) }) else null)
+        Column(Modifier.verticalScroll(rememberScrollState())) {
+            SectionLabel(stringResource(R.string.page_colours), Modifier.padding(start = Gutter, bottom = 8.dp))
+            PageColours.entries.forEach { k ->
+                GroupRow(stringResource(k.label), onClick = { onPick(k) }, trailing = if (k == current) ({ Icon(Icons.Outlined.Check, null, tint = CtrlColors.Accent) }) else null)
+            }
+            Spacer(Modifier.navigationBarsPadding().height(12.dp))
         }
-        Spacer(Modifier.navigationBarsPadding().height(12.dp))
     }
 }
 
@@ -224,7 +227,7 @@ fun ContentsSheet(
                                     .padding(start = Gutter + (item.depth.coerceAtMost(6) * 16).dp, end = Gutter, top = 12.dp, bottom = 12.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Text(item.title.ifBlank { "—" }, style = if (item.depth == 0) MaterialTheme.typography.titleSmall else MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                Text(item.title.ifBlank { "—" }, style = if (item.depth == 0) MaterialTheme.typography.titleSmall else MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f), maxLines = textLines(2), overflow = TextOverflow.Ellipsis)
                                 if (p != null) Text(pageLabel(doc, p), style = CtrlType.Data, color = CtrlColors.Muted)
                             }
                         }
@@ -506,7 +509,7 @@ fun FieldDialog(field: FormField, onDismiss: () -> Unit, onDone: (String?, IntAr
     var picked by remember { mutableStateOf(field.options.mapIndexedNotNull { i, o -> if (o.second) i else null }.toSet()) }
     CtrlAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(field.label.ifBlank { stringResource(R.string.form_field) }, style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+        title = { Text(field.label.ifBlank { stringResource(R.string.form_field) }, style = MaterialTheme.typography.titleLarge, maxLines = textLines(2), overflow = TextOverflow.Ellipsis) },
         text = {
             if (isList && !(field.type == FormWidgetInfo.WIDGET_TYPE_COMBOBOX && field.editable && field.options.isEmpty())) {
                 LazyColumn(Modifier.heightIn(max = 360.dp)) {

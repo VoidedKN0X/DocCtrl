@@ -1,5 +1,6 @@
 package com.vknxworks.docctrl.ui.reader
 
+import com.vknxworks.docctrl.ui.components.textLines
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.text.format.Formatter
@@ -293,11 +294,11 @@ fun BookReader(book: Book, file: DocFile, startChapter: Int) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         CtrlSquareButton(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.back), { nav.back() })
                         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                            Text(book.title.ifBlank { file.name }, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, color = CtrlColors.Text)
+                            Text(book.title.ifBlank { file.name }, style = MaterialTheme.typography.titleMedium, maxLines = textLines(1), overflow = TextOverflow.Ellipsis, color = CtrlColors.Text)
                             val ch = here?.chapter ?: 0
                             Text(
                                 book.chapterTitle(ch).ifBlank { stringResource(R.string.chapter_of, ch + 1, book.chapters.size) },
-                                style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                style = CtrlType.Data, color = CtrlColors.Muted, maxLines = textLines(1), overflow = TextOverflow.Ellipsis,
                             )
                         }
                         CtrlSquareButton(Icons.Outlined.Search, stringResource(R.string.find_in_book), { searching = true })
@@ -520,7 +521,7 @@ private fun BookContents(book: Book, bookmarks: List<Bookmark>, listShut: Boolea
                         Text(
                             t.title.ifBlank { stringResource(R.string.chapter_n, t.chapter + 1) },
                             style = if (t.depth == 0) MaterialTheme.typography.titleSmall else MaterialTheme.typography.bodyMedium,
-                            maxLines = 2, overflow = TextOverflow.Ellipsis,
+                            maxLines = textLines(2), overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.fillMaxWidth().clickable {
                                 val block = t.anchor?.let { a -> book.chapters.getOrNull(t.chapter)?.anchors?.get(a) } ?: 0
                                 onGo(t.chapter, block)

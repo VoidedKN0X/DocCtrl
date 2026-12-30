@@ -154,6 +154,7 @@ private fun LibraryGroup(settings: AppSettings) {
                 name,
                 stringResource(R.string.folder_sub),
                 icon = Icons.Outlined.Folder,
+                wordButton = true,
                 trailing = {
                     TextButton(onClick = {
                         runCatching { context.contentResolver.releasePersistableUriPermission(Uri.parse(f), Intent.FLAG_GRANT_READ_URI_PERMISSION) }

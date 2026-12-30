@@ -1,5 +1,6 @@
 package com.vknxworks.docctrl.ui.home
 
+import com.vknxworks.docctrl.ui.components.textLines
 import android.content.Intent
 import android.net.Uri
 import android.text.format.Formatter
@@ -151,13 +152,13 @@ fun LibraryScreen() {
                         }
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
-                            Text(d.name, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            Text(d.name, style = MaterialTheme.typography.titleSmall, maxLines = textLines(2), overflow = TextOverflow.Ellipsis)
                             val sub = listOfNotNull(
                                 d.folder,
                                 d.modified.takeIf { it > 0 }?.let { DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(it)) },
                                 d.size.takeIf { it >= 0 }?.let { Formatter.formatShortFileSize(context, it) },
                             ).joinToString(" · ")
-                            Text(sub, style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(sub, style = CtrlType.Data, color = CtrlColors.Muted, maxLines = textLines(1), overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }

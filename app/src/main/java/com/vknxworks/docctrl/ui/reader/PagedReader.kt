@@ -1,5 +1,6 @@
 package com.vknxworks.docctrl.ui.reader
 
+import com.vknxworks.docctrl.ui.components.textLines
 import android.content.Context
 import android.graphics.pdf.models.FormWidgetInfo
 import android.net.Uri
@@ -606,8 +607,8 @@ fun PagedReader(doc: PagedDoc, file: DocFile, startPage: Int) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         CtrlSquareButton(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.back), { leave() })
                         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                            Text(file.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, color = CtrlColors.Text)
-                            Text(pageOf(doc, page), style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(file.name, style = MaterialTheme.typography.titleMedium, maxLines = textLines(1), overflow = TextOverflow.Ellipsis, color = CtrlColors.Text)
+                            Text(pageOf(doc, page), style = CtrlType.Data, color = CtrlColors.Muted, maxLines = textLines(1), overflow = TextOverflow.Ellipsis)
                         }
                         if (pdf != null && PdfDoc.hasExt) CtrlSquareButton(Icons.Outlined.Search, stringResource(R.string.find_in_document), { searching = true })
                         Spacer(Modifier.width(8.dp))

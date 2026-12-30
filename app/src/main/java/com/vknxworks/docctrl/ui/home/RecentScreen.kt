@@ -1,5 +1,8 @@
 package com.vknxworks.docctrl.ui.home
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import com.vknxworks.docctrl.ui.components.textLines
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -149,17 +152,19 @@ fun RecentScreen() {
     }
     menu?.let { r ->
         CtrlBottomSheet(onDismissRequest = { menu = null }) {
-            Text(r.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = Gutter, vertical = 8.dp))
-            GroupRow(stringResource(R.string.open_with_menu), stringResource(R.string.open_with_sub), icon = Icons.AutoMirrored.Outlined.OpenInNew, onClick = {
-                menu = null
-                val kind = Kind.fromKey(r.kind)
-                Docs.openWith(context, Uri.parse(r.uri), Docs.mimeFor(kind, r.name))
-            })
-            GroupRow(stringResource(R.string.remove_from_recent), stringResource(R.string.remove_from_recent_sub), icon = Icons.Outlined.Delete, onClick = {
-                menu = null
-                c.recents.remove(r.uri)
-            })
-            Spacer(Modifier.navigationBarsPadding().height(12.dp))
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(r.name, style = MaterialTheme.typography.titleMedium, maxLines = textLines(2), overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = Gutter, vertical = 8.dp))
+                GroupRow(stringResource(R.string.open_with_menu), stringResource(R.string.open_with_sub), icon = Icons.AutoMirrored.Outlined.OpenInNew, onClick = {
+                    menu = null
+                    val kind = Kind.fromKey(r.kind)
+                    Docs.openWith(context, Uri.parse(r.uri), Docs.mimeFor(kind, r.name))
+                })
+                GroupRow(stringResource(R.string.remove_from_recent), stringResource(R.string.remove_from_recent_sub), icon = Icons.Outlined.Delete, onClick = {
+                    menu = null
+                    c.recents.remove(r.uri)
+                })
+                Spacer(Modifier.navigationBarsPadding().height(12.dp))
+            }
         }
     }
 }
@@ -186,9 +191,9 @@ private fun RecentRow(r: Recent, onOpen: () -> Unit, onMore: () -> Unit) {
         }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(r.name, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis, color = CtrlColors.Text)
+            Text(r.name, style = MaterialTheme.typography.titleSmall, maxLines = textLines(2), overflow = TextOverflow.Ellipsis, color = CtrlColors.Text)
             // With large text the date goes to a second line rather than being cut to "T…".
-            Text("${progress(r)} · ${whenOpened(r.opened)}", style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text("${progress(r)} · ${whenOpened(r.opened)}", style = CtrlType.Data, color = CtrlColors.Muted, maxLines = textLines(2), overflow = TextOverflow.Ellipsis)
             if (r.pages > 1 && kind != Kind.IMAGE) {
                 val f = if (kind == Kind.EPUB) r.position else (r.page + 1f) / r.pages
                 Box(Modifier.fillMaxWidth().padding(top = 4.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(CtrlColors.ProgressTrack)) {
