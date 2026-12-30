@@ -4,9 +4,9 @@ What changed in each DocCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
-## v0.1.13 (2026-12-30)
+## v0.1.13 (2026-12-31)
 
-CHECKED
+Checked before this release was published, with test copies that can't use the internet and made-up documents, and without a crash of DocCtrl. **On a Samsung Galaxy S9,** with copies shrunk like the released one: updated from 0.1.12 with the app lock on, where the PIN was kept; the app lock turned off and on again, each with a restart; pages at the largest text upright, and on their side at the largest and at the normal text. **On an Android emulator:** a document left at page 5 of 12 in 0.1.12 opened at that page after the update; and, with copies that measure every page, German and French at the largest text upright, German on its side at the largest and at the normal text, with the menus, lists and questions open, also those of a form. **Not tried:** a real finger.
 
 **Correction:** the text of 0.1.11 says that "Forgot PIN?" showed its last word in four languages, in normal and the largest text, upright and on its side. For that version the end had not been proven then, and in normal size it had run in English only. It was seen afterwards, with a shrunk copy of 0.1.12, whose question window is the same, on a Samsung Galaxy S9: the last letter and both whole buttons in all four languages, in both sizes, upright and on its side.
 
