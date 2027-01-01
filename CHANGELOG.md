@@ -4,6 +4,13 @@ What changed in each DocCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.14 (2027-01-01)
+
+Checked before this release was published, with builds shrunk like the released one, without internet, and without a crash. **On a Samsung Galaxy S9:** updated from 0.1.13 with the app lock on, where a wrong PIN was refused and the right one opened the app; a new PIN, with Back tapped twice while it was being saved; the lock off and on again, with restarts; a PDF opened with Android's file page, where the page and a bookmark with a name of its own were kept after a restart; 11 settings changed, kept as well; and its tallest panel, the menu of an open document, in six text sizes on its side and in three upright: opened, an entry tapped, scrolled to its last line and closed with Back. **Not tried:** a real fingerprint.
+
+### Fixed
+- **A panel that fills almost the whole screen reacts to taps.** In two of the Ctrl apps, such a panel took no tap and didn't close with Back, with the phone on its side or with large text. DocCtrl has the same kind of panel; a narrow strip above it stays free now.
+
 ## v0.1.13 (2026-12-31)
 
 Checked before this release was published, with test copies that can't use the internet and made-up documents, and without a crash of DocCtrl. **On a Samsung Galaxy S9,** with copies shrunk like the released one: updated from 0.1.12 with the app lock on, where the PIN was kept; the app lock turned off and on again, each with a restart; pages at the largest text upright, and on their side at the largest and at the normal text. **On an Android emulator:** a document left at page 5 of 12 in 0.1.12 opened at that page after the update; and, with copies that measure every page, German and French at the largest text upright, German on its side at the largest and at the normal text, with the menus, lists and questions open, also those of a form. **Not tried:** a real finger.
